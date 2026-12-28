@@ -1,0 +1,1538 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>招品 &amp; 日常对接问卷</title>
+<style>
+:root{
+  --paper:#F4F0E8; --sheet:#FFFDF8; --ink:#191613; --ink2:#4A423B; --muted:#8C8175;
+  --rule:#E5DDD1; --red:#A5141C; --red-soft:#F8EBE9; --gold:#B0703F; --gold-soft:#FAF0E6;
+  --serif:"Songti SC","Source Han Serif SC","Noto Serif SC",Georgia,"Times New Roman",serif;
+  --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0;background:#F7F4EF;color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.68;
+  -webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(rgba(25,22,19,.028) 1px,transparent 1px);
+  background-size:22px 22px}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:.01em}
+p{margin:0}
+button{font:inherit}
+input[type=text],textarea{font-family:var(--sans)}
+::selection{background:#F3D9A8}
+
+/* ============ header ============ */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid #EBE4D9;
+  background:linear-gradient(180deg,#FFFDF9 0%,#FBF8F2 100%)}
+.hero:before{content:"";position:absolute;left:0;right:0;top:0;height:3px;
+  background:linear-gradient(90deg,#C2603C 0 33.33%,#2C7A63 33.33% 66.66%,#3A5A8C 66.66% 100%)}
+.hero-in{max-width:1340px;margin:0 auto;padding:46px 32px 34px;position:relative;z-index:2}
+.yearmark{position:absolute;right:26px;top:-24px;font-family:var(--serif);font-size:210px;line-height:1;
+  color:rgba(58,90,140,.06);letter-spacing:-.04em;z-index:1;user-select:none;pointer-events:none}
+.eyebrow{display:flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.28em;color:#C2603C;
+  font-weight:600;text-transform:uppercase}
+.eyebrow:before{content:"";width:26px;height:1px;background:#C2603C}
+h1{font-family:var(--serif);font-size:46px;line-height:1.22;margin:14px 0 0;letter-spacing:-.01em}
+h1{position:relative;padding-top:2px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:20px;font-size:12.5px;color:var(--muted)}
+.hero-meta>span{display:inline-flex;align-items:center;gap:7px;flex-wrap:wrap}
+.hero-meta b{color:var(--ink2);font-weight:600}
+.hero-meta .k{color:#A99C8B;font-size:11.5px;letter-spacing:.04em}
+.hero-meta .hint{color:#C0B2A0;font-size:11px;letter-spacing:.02em}
+
+[data-edit]{outline:none;white-space:pre-line;border-bottom:1px dashed rgba(0,0,0,0);transition:.16s;display:inline-block;min-width:36px}
+
+
+/* ============ layout + sidebar ============ */
+.layout{max-width:1340px;margin:0 auto;display:flex;align-items:flex-start}
+.side{width:242px;flex:none;position:sticky;top:0;align-self:flex-start;height:100vh;padding:30px 0 30px 26px;box-sizing:border-box;
+  overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:#E3D6C1 transparent;overscroll-behavior:contain}
+.side::-webkit-scrollbar{width:5px}
+.side::-webkit-scrollbar-thumb{background:#E3D6C1;border-radius:3px}
+.side::-webkit-scrollbar-track{background:transparent}
+.side-in{border-right:1px solid var(--rule);height:auto;min-height:100%;padding-right:16px;display:flex;flex-direction:column;gap:3px}
+.side-t{font-size:10.5px;letter-spacing:.28em;color:#BFAF9A;padding:0 12px 10px;font-weight:600}
+.side a{display:block;text-decoration:none;padding:10px 12px;border-radius:4px;position:relative;transition:.18s;color:var(--muted)}
+.side a em{font-family:var(--serif);font-style:normal;font-size:10.5px;letter-spacing:.14em;color:#C6B7A2;display:block}
+.side a span{display:block;font-size:13.5px;font-weight:600;color:var(--ink2);margin-top:3px}
+.side a i{display:block;font-style:normal;font-size:11px;color:#B7A996;margin-top:2px;line-height:1.5}
+.side a:hover{background:var(--soft,#FAF5EA)}
+.side a:hover span{color:var(--ink)}
+.side-in>a:nth-of-type(1){--c:#C2603C;--soft:#FBEDE6}
+.side-in>a:nth-of-type(2){--c:#2C7A63;--soft:#E8F5EF}
+.side-in>a:nth-of-type(3){--c:#3A5A8C;--soft:#EBF0F8}
+.side a.on{background:var(--soft)}
+.side a.on em{color:var(--c)}
+.side a.on span{color:var(--c)}
+.side a.on i{color:#9C8E7E}
+.side a.on:before{content:"";position:absolute;left:-1px;top:9px;bottom:9px;width:3px;background:var(--c);border-radius:2px}
+.side a em{position:relative}
+.side-sub{margin:2px 0 8px 10px;padding-left:10px;border-left:1px dashed #E7DCC9;display:flex;flex-direction:column;gap:1px}
+.side-sub a{display:block;font-size:12px;color:#8C8175;text-decoration:none;padding:5px 9px;border-radius:3px;
+  position:relative;transition:.16s;line-height:1.5}
+.side-sub a:hover{background:#F4EEE2;color:var(--ink2)}
+.side-sub a.on{color:#1B5344;background:#E8F5EF;font-weight:600}
+.side-sub a.on:before{content:"";position:absolute;left:-11px;top:50%;transform:translateY(-50%);width:6px;height:6px;
+  border-radius:50%;background:#2C7A63}
+.side-sub a span{outline:none;border-radius:2px}
+.side-sub a span[contenteditable="true"]{background:#FFFDF4;box-shadow:0 0 0 2px rgba(44,122,99,.18);padding:0 3px}
+/* 二级招品方向 */
+.side-sub{gap:0}
+.ssgrp{display:flex;flex-direction:column;gap:1px;margin-bottom:6px}
+.ssgrp:last-child{margin-bottom:2px}
+.ssub2s{display:flex;flex-direction:column;gap:1px;margin:1px 0 2px 13px;padding-left:9px;border-left:1px dashed #EDE3D0}
+.side-sub a.ssub2{font-size:11.5px;color:#9C9082;padding:3px 8px;line-height:1.45}
+.side-sub a.ssub2:hover{background:#F4EEE2;color:var(--ink2)}
+.side-sub a.ssub2.on{color:#1B5344;background:#EFF7F3;font-weight:600}
+.side-sub a.ssub2.on:before{content:"";position:absolute;left:-13px;top:50%;transform:translateY(-50%);width:5px;height:5px;
+  border-radius:50%;background:#2C7A63}
+.side-sub a.ssub2 span{font-weight:inherit}
+.side-foot{margin-top:auto;padding:14px 12px 0;border-top:1px dashed var(--rule)}
+.side-foot a{font-size:11.5px;color:#B3A695;padding:4px 0;display:inline-block}
+.side-foot a:hover{color:var(--red);background:none}
+
+/* ============ layout ============ */
+main{flex:1;min-width:0;padding:34px 30px 40px}
+section{scroll-margin-top:62px;margin-bottom:26px}
+.sheet{background:var(--sheet);border:1px solid var(--rule);border-radius:6px;padding:30px 32px 34px;border-left-width:3px;
+  box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 18px 34px -32px rgba(25,22,19,.5)}
+.sec-head{display:flex;align-items:flex-start;gap:16px;padding-bottom:18px;border-bottom:1px solid var(--rule);margin-bottom:24px}
+.sec-no{font-family:var(--serif);font-size:13px;border-radius:3px;padding:3px 8px;letter-spacing:.06em;flex:none;margin-top:3px}
+
+/* 三个板块配色：赤陶 / 松墨 / 群青 */
+#s1{--c:#C2603C; --soft:#FBEDE6; --deep:#8C3A1D; --line:#F0D3C4}
+#s2{--c:#2C7A63; --soft:#E8F5EF; --deep:#1B5344; --line:#C8E5DA}
+#s3{--c:#3A5A8C; --soft:#EBF0F8; --deep:#25405F; --line:#CFDCEC}
+
+.sheet{background:#fff;border:1px solid var(--line);border-left:4px solid var(--c);
+  box-shadow:0 1px 0 #fff inset,0 22px 40px -34px rgba(25,22,19,.5)}
+.sec-head{background:linear-gradient(100deg,var(--soft),#fff 88%);margin:-30px -32px 24px;padding:20px 32px 18px;
+  border-radius:5px 5px 0 0;border-bottom:1px solid var(--line)}
+.sec-no{background:#fff;color:var(--c);border:1px solid var(--line)}
+.sec-head h2{color:var(--deep)}
+.sec-head p{color:#7A6E62}
+.sub-h{color:var(--deep)}
+.sub-h:before{background:var(--c)}
+
+#s1 .tbl-wrap,#s2 .tbl-wrap,#s3 .tbl-wrap{border-color:var(--line)}
+#s1 th,#s2 th,#s3 th{background:var(--soft);color:var(--deep);border-bottom:1px solid var(--line)}
+#s1 tbody tr:hover,#s2 tbody tr:hover,#s3 tbody tr:hover{background:var(--soft)}
+
+#s1 .blk-h,#s2 .blk-h,#s3 .blk-h{background:linear-gradient(100deg,var(--soft),#fff);border-bottom:1px solid var(--line)}
+#s1 .blk-h h3,#s2 .blk-h h3,#s3 .blk-h h3{color:var(--deep)}
+#s1 .blk-h .tag,#s2 .blk-h .tag,#s3 .blk-h .tag{color:var(--deep);border-color:var(--line);background:#fff}
+#s2 .blk{border-color:var(--line)}
+#s2 .add,#s2 .cat-add{color:var(--c)}
+#s2 .cat-add{border-color:var(--line)}
+#s2 .cat-add:hover{background:var(--soft)}
+#s2 .cat-tag{border-color:var(--line);background:#FCFEFD;color:var(--deep)}
+#s2 .cat-tag:focus-within{border-color:var(--c);box-shadow:0 0 0 2px rgba(44,122,99,.14)}
+#s2 .cat-inp{color:var(--deep)}
+#s2 .chk.on{border-color:var(--c);background:#fff;color:var(--deep);box-shadow:0 1px 6px -2px rgba(44,122,99,.35)}
+#s2 .fill input{border-color:var(--line);background:#FCFEFD}
+#s2 .fill input:focus{border-color:var(--c);box-shadow:0 0 0 2px rgba(44,122,99,.14)}
+#s2 .cell-inp:focus,#s2 .pc-name:focus,#s2 .pc-sub:focus{border-color:var(--c);box-shadow:0 0 0 2px rgba(44,122,99,.14)}
+#s2 .b2{border-color:var(--line);color:var(--deep);background:#fff}
+#s2 .b2:hover{background:var(--c);border-color:var(--c);color:#fff}
+#s2 .b1{background:var(--soft);border-color:var(--line);color:var(--deep)}
+#s2 .b1:hover{background:var(--c);border-color:var(--c);color:#fff}
+#s2 .p0{color:var(--c);border-color:var(--line);background:#fff}
+#s2 .pc-no{color:var(--c)}
+#s2 .pcard{border-color:var(--line)}
+#s2 .pcard:hover{border-color:var(--c);box-shadow:0 18px 28px -24px rgba(44,122,99,.4)}
+#s2 .pc-top{background:#FCFEFD;border-bottom-color:var(--line)}
+#s2 .catbar-lbl,#s2 .blk-d{color:#6E8B80}
+#s2 .subnav a.on{border-color:var(--c);background:var(--soft);color:var(--deep)}
+#s3 .rhythm .mc{border-top-color:var(--c)}
+#s3 .mc .mh b{color:var(--deep)}
+.sec-head h2{font-family:var(--serif);font-size:24px;line-height:1.32}
+.sec-head p{font-size:12.5px;color:var(--muted);margin-top:6px;max-width:780px}
+
+.sub-h{font-size:12px;color:var(--muted);letter-spacing:.06em;margin:0 0 9px;display:flex;align-items:center;gap:8px}
+.sub-h:before{content:"";width:14px;height:1px;background:var(--gold)}
+.block-mb{margin-bottom:26px}
+.block-mb:last-child{margin-bottom:0}
+
+/* 类目路径 */
+.cats{display:block;border:1px solid var(--rule);background:#FCFAF5;border-radius:3px;padding:14px 16px;font-size:12.8px;
+  line-height:2.1;color:var(--ink2);min-height:54px;outline:none;transition:.18s}
+.cats:hover{background:#FBF7EF}
+.cats:focus{background:#FFFDF4;border-color:#D9C7AE;box-shadow:0 0 0 3px rgba(169,128,63,.1)}
+.cats>div{position:relative;padding-left:15px}
+.cats>div:before{content:"";position:absolute;left:2px;top:.95em;width:4px;height:4px;border-radius:50%;background:#C6B296}
+.cats>div:empty:before{content:"（空）";left:0;width:auto;height:auto;background:none;color:#C7BAA8}
+
+/* ============ tables ============ */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--rule);border-radius:4px;background:#fff}
+table{width:100%;border-collapse:collapse;font-size:12.5px;background:#fff}
+th{background:#F8F4EC;color:var(--ink2);font-weight:600;text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule);
+  white-space:nowrap;font-size:11.5px;letter-spacing:.06em}
+td{padding:10px 12px;border-bottom:1px solid #F3EEE6;vertical-align:middle;color:var(--ink2)}
+tr:last-child td{border-bottom:none}
+tbody tr{transition:background .16s}
+tbody tr:hover{background:#FDFBF6}
+.cal td{vertical-align:top}
+.cal .m{color:var(--muted);white-space:nowrap;font-size:12px}
+.cal .d{font-family:var(--serif);font-size:13.5px;color:var(--ink);white-space:nowrap}
+.cal .nm{font-weight:600;color:var(--ink);font-size:13px;min-width:120px}
+.cal .en{display:block;color:#B3A695;font-size:11px;font-weight:400;letter-spacing:.02em;margin-top:2px}
+.cal .intro{color:#6D6157;min-width:230px;max-width:330px;line-height:1.6}
+.cal .hot{min-width:200px;max-width:280px;line-height:1.6}
+.node{display:inline-block;font-size:11px;color:var(--red);border:1px solid #EBD3D0;background:var(--red-soft);
+  border-radius:2px;padding:1px 7px;white-space:nowrap;font-family:var(--serif)}
+.lv{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.06em;padding:2px 7px;border-radius:2px;white-space:nowrap}
+.lv.S{background:#A5141C;color:#fff}
+.lv.A{background:var(--gold-soft);color:#8A641F;border:1px solid #EBDBBB}
+.lv.B{background:#EFEDE8;color:#6E665C}
+
+.ops td{padding:5px 8px}
+.cell-inp{width:100%;box-sizing:border-box;font:inherit;font-size:12.5px;line-height:1.55;color:var(--ink2);background:transparent;
+  border:1px solid transparent;border-radius:2px;padding:6px 8px;outline:none;transition:.16s}
+.cell-inp:hover{border-color:#E6DAC6;background:#FFFDF8}
+.cell-inp:focus{border-color:var(--gold);background:#fff;box-shadow:0 0 0 2px rgba(169,128,63,.12)}
+.cell-inp[readonly]{background:transparent;border-color:transparent;cursor:default}
+.cell-inp[readonly]:hover,.cell-inp[readonly]:focus{background:transparent;border-color:transparent;box-shadow:none}
+#catBody .path-inp{display:block;min-width:100%;white-space:nowrap}
+#catBody td{vertical-align:middle}
+.lk{display:flex;align-items:center;gap:6px}
+.lk input{flex:1;min-width:150px;font-size:12px;padding:8px 10px;border:1px solid #EDE5D8;background:#fff;border-radius:2px;color:#6E6257;outline:none}
+.lk input:focus{border-color:var(--gold);box-shadow:0 0 0 2px rgba(169,128,63,.12)}
+.lk a{flex:none;width:26px;height:26px;display:grid;place-items:center;border:1px solid #E5DAC8;border-radius:2px;
+  color:var(--gold);text-decoration:none;font-size:12px;background:#FDFAF3;transition:.16s}
+.lk a:hover{background:var(--gold);color:#fff;border-color:var(--gold)}
+.lk a.off{opacity:.35;pointer-events:none}
+
+/* editable cells */
+.ed{padding:6px 5px;font-size:12.8px;line-height:1.55;outline:none;border-radius:2px;transition:background .16s,box-shadow .16s;min-height:20px}
+.ed:hover{background:#FBF7EF}
+.ed:focus{background:#FFFDF4;box-shadow:0 0 0 2px rgba(169,128,63,.2)}
+.ed:empty:before{content:attr(data-ph);color:#C7BAA8;font-style:italic}
+.skc{font-family:var(--serif);letter-spacing:.02em;color:var(--red)}
+
+/* ============ picture cell ============ */
+.pic{width:126px}
+.pic .frame{position:relative;width:126px;height:76px;border:1px dashed #DBD0BF;border-radius:3px;background:#FBF8F2;
+  display:grid;place-items:center;overflow:hidden}
+.pic .frame img{width:100%;height:100%;object-fit:cover;display:none}
+.pic .frame .tip{font-size:11px;color:#B6A893;letter-spacing:.04em}
+.pic.has .frame{border-style:solid;border-color:#E2D7C6;background:#fff}
+.pic.has .frame img{display:block}
+.pic.has .frame .tip{display:none}
+.pic.bad .frame{background:#FBF1EF;border-color:#E6C9C5}
+.pic.bad .frame .tip{display:block;color:#B4544B}
+.pic .url{width:126px;margin-top:6px;font-size:11px;padding:5px 7px;border:1px solid #EAE2D5;background:#fff;
+  border-radius:2px;color:#7A6E62}
+.pic .url:focus{border-color:var(--gold);box-shadow:none;background:#fff}
+.pic2{display:flex;gap:8px}
+.pic2 .p{width:92px}
+.pic2 .frame{width:92px;height:60px}
+.pic2 .url{width:92px;font-size:10.5px;padding:4px 6px}
+.pic2 .lab{font-size:10px;color:#B3A695;letter-spacing:.06em;margin-top:3px}
+
+/* ============ rhythm ============ */
+.rhythm{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:26px}
+.mc{border-top:2px solid var(--ink);padding:12px 2px 0}
+.mc .mh{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px}
+.mc .mh b{font-family:var(--serif);font-size:16px}
+.mc .mh span{font-size:11.5px;color:var(--red);font-weight:600}
+.mc dl{margin:0;font-size:11.5px;color:#6D6157;line-height:1.55}
+.mc dt{color:#A99C8B;font-size:11px;margin-top:5px}
+.mc dd{margin:0}
+.mc .go{color:var(--gold);font-weight:600}
+
+/* ============ 板块入口卡 ============ */
+.portal{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:30px}
+.pt{position:relative;display:flex;flex-direction:column;gap:10px;text-decoration:none;color:inherit;
+  background:var(--sheet);border:1px solid var(--rule);border-radius:6px;padding:22px 22px 20px;overflow:hidden;
+  transition:transform .22s,border-color .22s,box-shadow .22s}
+.pt:before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--red);transform:scaleY(0);
+  transform-origin:top;transition:transform .28s}
+.pt:hover{transform:translateY(-3px);border-color:#DCCFB9;box-shadow:0 18px 30px -26px rgba(25,22,19,.6)}
+.pt:hover:before{transform:scaleY(1)}
+.pt .no{font-family:var(--serif);font-size:12px;color:#C3B4A0;letter-spacing:.14em}
+.pt h3{font-family:var(--serif);font-size:19px;line-height:1.3}
+.pt p{font-size:12px;color:var(--muted);line-height:1.6}
+.pt .go{margin-top:auto;padding-top:10px;font-size:12px;color:var(--red);font-weight:600;display:flex;align-items:center;gap:6px}
+.pt .go i{font-style:normal;transition:transform .22s}
+.pt:hover .go i{transform:translateX(4px)}
+.pt .mini{display:flex;flex-wrap:wrap;gap:5px;margin-top:2px}
+.pt .mini span{font-size:10.5px;padding:2px 7px;border:1px solid #EADFCE;border-radius:2px;color:#8C7A62;background:#FCF8F0}
+
+/* 子板块返回锚点 */
+.subnav{display:flex;flex-wrap:wrap;gap:8px;margin:-4px 0 22px;padding-bottom:16px;border-bottom:1px dashed var(--rule)}
+.subnav a{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;text-decoration:none;color:var(--ink2);
+  border:1px solid var(--rule);border-radius:2px;padding:7px 13px;background:#FCFAF5;transition:.18s}
+.subnav a span{font-size:13px}
+.subnav a:hover{border-color:#D6C6AE;background:#fff;transform:translateY(-1px)}
+.subnav a.on{border-color:var(--red);background:var(--red-soft);color:var(--red);font-weight:600}
+
+/* ============ product blocks ============ */
+.blk{margin-bottom:22px;border:1px solid var(--rule);border-radius:4px;overflow:hidden;background:#fff;scroll-margin-top:120px}
+.blk-h{display:flex;align-items:center;gap:12px;padding:14px 18px;background:#FAF6EE;border-bottom:1px solid var(--rule)}
+.blk-h .ic{font-size:15px}
+.blk-h h3{font-family:var(--serif);font-size:16px}
+.blk-h .tag{font-size:10.5px;letter-spacing:.08em;color:var(--gold);border:1px solid #E7D7B9;border-radius:2px;padding:1px 7px}
+.blk-h .cnt{margin-left:auto;font-size:11.5px;color:var(--muted)}
+.blk-b{padding:16px 18px 14px}
+.blk-d{font-size:12px;color:var(--muted);margin-bottom:12px}
+
+/* 分类栏 */
+.catbar{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin-bottom:12px}
+.catbar-lbl{font-size:11.5px;color:#A99C8B;letter-spacing:.06em;margin-right:2px}
+.cat-tag{display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:4px 6px 4px 11px;border:1px solid #E6DAC6;
+  background:#FDFAF3;border-radius:999px;color:var(--ink2);outline:none;transition:.16s;line-height:1.4}
+.cat-tag:hover{border-color:#D6C5AA;background:#fff}
+
+.cat-tag:focus{background:#FFFDF4;border-color:var(--gold);box-shadow:0 0 0 2px rgba(169,128,63,.14)}
+.cat-tag:empty:before{content:attr(data-ph);color:#C7BAA8;font-style:italic}
+.cat-tag button{border:none;background:none;color:#C6B7A3;cursor:pointer;font-size:13px;line-height:1;padding:0 2px;border-radius:50%}
+.cat-tag button:hover{color:var(--red)}
+.cat-add{font-size:11.5px;padding:4px 11px;border:1px dashed #D8C9B2;border-radius:999px;background:none;color:var(--gold);cursor:pointer}
+.cat-add:hover{background:var(--gold-soft)}
+
+.fill{display:flex;align-items:center;gap:5px}
+.fill input{width:100%;min-width:96px;font-size:11.5px;padding:6px 8px;border:1px solid #EBD8D4;background:#FFFCFB;
+  border-radius:2px;outline:none;color:var(--red);font-family:var(--serif)}
+.fill input::placeholder{color:#C3A9A5;font-family:var(--sans);font-size:10.5px}
+.fill input:focus{border-color:var(--red);background:#fff;box-shadow:0 0 0 2px rgba(165,20,28,.1)}
+.fill input:disabled{background:#FBF8F2;border-color:#EDE5D8;color:#C9BDB0;cursor:default}
+.fill .goq{flex:none;width:26px;height:26px;display:grid;place-items:center;border:1px solid var(--red);border-radius:2px;
+  color:var(--red);text-decoration:none;font-size:12px;background:#FFF8F7;transition:.16s}
+.fill .goq:hover{background:var(--red);color:#fff}
+.fill .goq.off{opacity:.3;border-color:#DCCFC2;color:#B7AA9B;background:#FBF8F2;pointer-events:none}
+.add{font-size:12px;color:var(--red);background:none;border:none;cursor:pointer;padding:10px 0 0;letter-spacing:.02em}
+.add:hover{text-decoration:underline}
+.del{border:none;background:none;color:#C0B3A2;cursor:pointer;font-size:15px;line-height:1;padding:4px 6px;border-radius:2px}
+.del:hover{color:var(--red);background:var(--red-soft)}
+
+/* ============ 文字可编辑 ============ */
+[data-t]{transition:background .16s,outline-color .16s;border-radius:2px}
+[contenteditable="true"][data-t]:hover{background:#FFF9EC;outline:1px dashed #E5D5B8;outline-offset:2px}
+[contenteditable="true"][data-t]:focus{background:#FFFDF4;outline:1px solid #D9C39E;outline-offset:2px}
+.t-lock [contenteditable="true"][data-t]{pointer-events:none}
+
+/* ============ 招品类型分类栏 ============ */
+.typebar{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:-6px 0 20px;padding:0 0 18px;border-bottom:1px solid var(--line)}
+.typebar .tl{font-size:10.5px;letter-spacing:.22em;color:var(--c);font-weight:700;margin-right:2px}
+.tchip{display:inline-flex;align-items:center;gap:6px;padding:5px 6px 5px 13px;border:1px solid var(--line);border-radius:999px;
+  background:#fff;transition:.18s;color:var(--deep);font-size:12.5px}
+.tchip:hover{border-color:var(--c);box-shadow:0 3px 10px -6px var(--c)}
+.tchip.on{background:var(--c);border-color:var(--c);color:#fff}
+.tchip.on .tcnt{background:rgba(255,255,255,.24);color:#fff}
+.tchip input{font:inherit;font-size:12.5px;font-weight:600;background:transparent;border:none;outline:none;color:inherit;
+  padding:0;min-width:32px;max-width:150px}
+.tchip input::placeholder{color:#B8A896;font-weight:400}
+.tchip .tcnt{font-size:10.5px;padding:1px 6px;border-radius:999px;background:var(--soft);color:var(--deep);font-weight:600}
+.tchip .tx{border:none;background:none;color:inherit;opacity:.45;cursor:pointer;font-size:13px;line-height:1;padding:0 2px}
+.tchip .tx:hover{opacity:1}
+.tadd{font-size:12px;padding:5px 13px;border:1px dashed var(--line);border-radius:999px;background:none;color:var(--c);cursor:pointer}
+.tadd:hover{background:var(--soft)}
+
+/* ============ 二级分类分组 ============ */
+.catgroups{display:flex;flex-direction:column;gap:14px;margin-top:4px}
+.catgrp{border:1px solid var(--line);border-radius:8px;padding:12px 14px 6px;background:#FDFEFD}
+.catgrp-h{display:flex;align-items:center;gap:9px;flex-wrap:wrap;padding-bottom:9px;border-bottom:1px dashed var(--line);margin-bottom:11px}
+.catgrp-h .cgi{font-family:var(--serif);font-size:11px;letter-spacing:.14em;color:var(--c);flex:none}
+.mvbtns{display:inline-flex;gap:3px;flex:none}
+.mvbtn{border:1px solid var(--line);background:#fff;color:var(--ink2);border-radius:3px;width:20px;height:20px;line-height:1;
+  font-size:9px;cursor:pointer;padding:0;display:grid;place-items:center;opacity:.65;transition:.14s;font-family:var(--sans)}
+.mvbtn:hover{opacity:1;border-color:var(--c);color:var(--c);background:var(--soft)}
+.mvbtn:disabled{opacity:.18;cursor:default;background:#fff;border-color:var(--line);color:var(--ink2)}
+.pcmv{margin-left:2px}
+.pcmv .mvbtn{width:18px;height:18px;font-size:8px;opacity:.5}
+.pcard:hover .pcmv .mvbtn{opacity:.8}
+.pcard.dragging{opacity:.45;border-color:var(--c)}
+.catgrp-h .cgname{font:inherit;font-size:14px;font-weight:700;color:var(--deep);background:#fff;border:1px solid var(--line);border-radius:3px;padding:3px 8px;outline:none;min-width:72px;max-width:100%}
+.catgrp-h .cgname:focus{border-color:var(--c);box-shadow:0 0 0 2px rgba(44,122,99,.14)}
+.catgrp-h .cnt{margin-left:auto;font-size:11.5px;color:var(--muted)}
+.catgrp-h .cnt b{color:var(--deep)}
+.catgrp-del{border:none;background:none;color:#C0B3A2;cursor:pointer;font-size:15px;line-height:1;padding:2px 5px;border-radius:2px}
+.catgrp-del:hover{color:var(--red);background:var(--red-soft)}
+.catgrp .pgrid{margin-top:0}
+.catgrp .add{padding-top:10px}
+.cat-empty{font-size:12px;color:var(--muted);border:1px dashed var(--line);border-radius:6px;padding:14px;text-align:center;background:#FCFDFC}
+.cat-tag.cat-jump{cursor:pointer;padding:4px 11px}
+.cat-tag.cat-jump:hover{border-color:var(--c);color:var(--deep)}
+@media (max-width:900px){.catgrp{padding:10px 10px 4px}}
+
+/* ============ 商品卡片 ============ */
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:4px}
+.pcard{position:relative;background:#fff;border:1px solid #E7E2D9;border-radius:10px;overflow:hidden;display:flex;flex-direction:column;
+  transition:transform .2s,box-shadow .2s,border-color .2s;box-shadow:0 10px 22px -24px rgba(25,22,19,.55)}
+.pcard:hover{transform:translateY(-3px);border-color:#DBD0BE;box-shadow:0 20px 30px -26px rgba(25,22,19,.6)}
+.pc-top{display:flex;align-items:center;gap:8px;padding:9px 12px;border-bottom:1px solid #F1ECE3;background:#FDFBF7}
+.pc-no{font-family:var(--serif);font-size:10.5px;letter-spacing:.16em;color:#A9803F;flex:none}
+.pc-tagin{margin-left:auto;width:96px;text-align:right;font-size:11px;color:#6E645C;background:transparent;border:none;
+  border-bottom:1px dashed transparent;outline:none;padding:2px 3px;font-family:var(--sans)}
+.pc-tagin:hover{border-bottom-color:#D8CBB6}
+.pc-tagin:focus{background:#fff;border-bottom-color:var(--red)}
+.pc-tagin:disabled{color:#8C8175}
+.pcdel{position:absolute;right:8px;top:44px;width:20px;height:20px;border:none;background:rgba(255,255,255,.9);
+  color:#C0B3A2;border-radius:50%;cursor:pointer;font-size:13px;line-height:1;display:none;z-index:3}
+.pcard:hover .pcdel{display:block}
+.pcdel:hover{color:var(--red);background:var(--red-soft)}
+.pc-media{position:relative;height:206px;background:#F7F4EF;display:grid;place-items:center;overflow:hidden}
+.pc-media img.m1{width:100%;height:100%;object-fit:cover;display:block}
+.pc-media img.m2{position:absolute;right:10px;bottom:10px;width:56px;height:56px;object-fit:cover;border:2px solid #fff;
+  border-radius:6px;box-shadow:0 4px 10px rgba(0,0,0,.18)}
+.mph{font-size:11.5px;color:#C0B2A0;letter-spacing:.06em}
+.pc-body{padding:13px 15px 15px;display:flex;flex-direction:column;gap:6px;flex:1}
+.pc-title{display:flex;align-items:center;gap:8px}
+.pc-name{flex:1;min-width:0;font-size:15px;font-weight:600;color:var(--ink);background:transparent;border:none;
+  border-bottom:1px dashed transparent;outline:none;padding:2px 0;font-family:var(--sans)}
+.pc-name:hover{border-bottom-color:#D8CBB6}
+.pc-name:focus{border-bottom-color:var(--red);background:#FFFDF4}
+.pc-name::placeholder{color:#C3B7A6;font-weight:400;font-style:italic}
+.p0{flex:none;width:44px;text-align:center;font-size:10.5px;color:var(--red);border:1px solid #E4B9B4;border-radius:2px;
+  padding:1px 4px;line-height:1.6;font-weight:600;background:#fff;outline:none;font-family:var(--sans);transition:.16s}
+.p0:hover{border-color:#D9A79F}
+.p0:focus{border-color:var(--gold);box-shadow:0 0 0 2px rgba(169,128,63,.14);background:#FFFDF4}
+.p0:disabled{background:transparent;color:#C9BDB0}
+.pc-sub{font-size:12px;color:#8C8175;background:transparent;border:none;border-bottom:1px dashed transparent;outline:none;padding:2px 0;font-family:var(--sans)}
+.pc-sub:hover{border-bottom-color:#D8CBB6}
+.pc-sub:focus{border-bottom-color:var(--red);background:#FFFDF4}
+.pc-sub::placeholder{color:#C7BCAE;font-style:italic}
+.pc-acts{display:flex;gap:8px;margin-top:9px}
+.pc-acts a{flex:1;text-align:center;font-size:12px;padding:8px 10px;border-radius:4px;text-decoration:none;transition:.16s;letter-spacing:.02em}
+.b1{background:#F6EFE1;border:1px solid #E6DAC4;color:#4A423B}
+.b1:hover{background:#F1E6D2;border-color:#DCCBB0}
+.b2{background:#fff;border:1px solid #DED5C6;color:#4A423B}
+.b2:hover{border-color:var(--red);color:var(--red);background:#FFFBFB}
+.b1.off,.b2.off{opacity:.42;pointer-events:none}
+.pc-edit{display:flex;flex-direction:column;gap:5px;padding:0 15px 13px;margin-top:-3px}
+.pc-edit input{font-size:10.5px;padding:4px 7px;border:1px solid #EFE9DF;background:#FDFBF7;border-radius:2px;outline:none;color:#8C8175;font-family:var(--sans)}
+.pc-edit input:focus{border-color:var(--gold);background:#fff}
+.pc-edit input::placeholder{color:#C7BCAE}
+
+/* ============ CTA ============ */
+.cta{display:flex;align-items:center;gap:20px;flex-wrap:wrap;justify-content:space-between;
+  border:1px solid #E8DCC4;background:linear-gradient(100deg,#FBF5E8,#FDFAF3);border-radius:4px;padding:16px 20px;margin-bottom:22px}
+.cta-l{max-width:520px}
+.cta-l b{font-family:var(--serif);font-size:15px;display:block;margin-bottom:3px}
+.cta-l p{font-size:12px;color:#7B6E5F}
+.cta-r{display:flex;flex-direction:column;gap:8px;min-width:300px;flex:1;max-width:430px}
+.cta-r input{font-size:11.5px;padding:8px 10px;background:#fff;border-color:#E6DAC4;border-radius:2px;outline:none;width:100%;border:1px solid #E6DAC4}
+.cta-r input:focus{border-color:var(--gold);box-shadow:0 0 0 2px rgba(169,128,63,.12)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:13px;font-weight:600;
+  padding:11px 20px;border-radius:3px;border:1px solid var(--red);background:var(--red);color:#fff;
+  text-decoration:none;cursor:pointer;transition:.18s;letter-spacing:.02em}
+.btn:hover{background:#8B0F16;border-color:#8B0F16;transform:translateY(-1px)}
+.btn.off{background:#EDE7DC;border-color:#D9CEBC;color:#A79880;pointer-events:none}
+.cta-note{font-size:11px;color:#A1907C}
+
+.note{font-size:11.5px;color:#7B6E5F;background:#FAF6EE;border-left:2px solid var(--gold);padding:10px 14px;margin-top:16px}
+
+footer{max-width:1340px;margin:0 auto;padding:18px 32px 56px 268px;color:#B3A695;font-size:11.5px;
+  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;border-top:1px solid var(--rule)}
+
+.toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,14px);background:var(--ink);color:#FBF8F2;
+  font-size:12.5px;padding:9px 18px;border-radius:3px;opacity:0;pointer-events:none;transition:.25s;z-index:200}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+/* 页面水印（斜向平铺，不可点击、不可选中） */
+.wm{position:fixed;left:-60vw;top:-60vh;width:220vw;height:220vh;z-index:190;pointer-events:none;user-select:none;-webkit-user-select:none;
+  transform:rotate(-24deg);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:40px;overflow:hidden}
+.wm span{display:block;white-space:nowrap;line-height:1;font-family:var(--sans);font-size:13px;letter-spacing:.05em;
+  color:rgba(120,106,88,.15);text-shadow:0 0 1px rgba(255,255,255,.4)}
+
+@media (max-width:1200px){
+  .pgrid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:1000px){
+  .rhythm{grid-template-columns:repeat(2,1fr)}
+  h1{font-size:34px}.yearmark{font-size:150px;right:8px;top:-10px}
+  .hero-in{padding:40px 20px 30px}
+  main{padding:24px 18px 40px}
+  footer{padding-left:32px}
+}
+@media (max-width:900px){
+  .layout{display:block}
+  .side{position:sticky;top:0;z-index:60;width:auto;height:auto;padding:0;background:rgba(251,248,242,.96);overflow:visible;
+    backdrop-filter:blur(12px);border-bottom:1px solid var(--rule)}
+  .side-in{flex-direction:row;overflow-x:auto;border:none;padding:0 10px;gap:0;height:auto}
+  .side-in::-webkit-scrollbar{display:none}
+  .side-t,.side-foot{display:none}
+  .side-sub{display:none}
+  .side a{padding:13px 14px;white-space:nowrap;border-radius:0}
+  .side a em{display:none}
+  .side a span{margin:0;font-size:12.5px}
+  .side a i{display:none}
+  .side a.on:before{top:auto;bottom:0;left:10px;right:10px;width:auto;height:2px}
+}
+@media (max-width:640px){
+  .hero-meta .inp-wrap{width:100%!important}
+  .pgrid{grid-template-columns:1fr}
+  .pc-media{height:180px}
+  h1 input.inp{font-size:27px}
+  .rhythm{grid-template-columns:1fr}
+  .sheet{padding:22px 16px 26px}
+  h1{font-size:27px}
+  .sec-head h2{font-size:20px}
+  .cta-r{min-width:0}
+  .lk input{min-width:110px}
+}
+@media print{
+  .nav,.add,.del,.cta,.toast,.subnav,.cat-add,.cat-tag button,.portal{display:none!important}
+  body{background:#fff}
+  .sheet{box-shadow:none;break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<header class="hero" id="top">
+  <div class="yearmark" data-t="s0" contenteditable="true">2027</div>
+  <div class="hero-in">
+    <div class="eyebrow" data-t="s1" contenteditable="true">Seller Onboarding</div>
+    <h1><input class="inp" id="qTitle" data-inp="title" placeholder="输入问卷名称" value="招品 &amp; 日常对接问卷"></h1>
+    <div class="hero-meta">
+      <span><span class="k" data-t="s2" contenteditable="true">对接运营</span><span class="inp-wrap" style="width:210px"><input class="inp" data-inp="operator" placeholder="填写对接运营" value="闵俏竹 bamboo.wang"></span></span>
+      <span><span class="k" data-t="s3" contenteditable="true">类目</span><span class="inp-wrap" style="width:330px"><input class="inp" data-inp="category" placeholder="填写类目" value="DIY 珠饰 / 首饰用品 / 首饰制作零件"></span></span>
+      <span class="hint" data-t="s4" contenteditable="true"><br></span>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+<aside class="side">
+  <div class="side-in">
+    <div class="side-t" data-t="s5" contenteditable="true">目录 / CONTENTS</div>
+    <a href="#s1" class="on"><em data-t="s6" contenteditable="true">01</em><span data-t="s7" contenteditable="true">日常运营问题</span><i data-t="s8" contenteditable="true">类目路径 · 问卷链接</i></a>
+    <a href="#s2"><em data-t="s9" contenteditable="true">02</em><span data-t="s10" contenteditable="true">招品方向</span><i data-t="s11" contenteditable="true">分类 · 商品卡 · 回填 SKC</i></a>
+    <div class="side-sub" id="sideSub"></div>
+    <a href="#s3"><em data-t="s21" contenteditable="true"><br></em><span data-t="s22" contenteditable="true">2027 节庆日历</span><i data-t="s23" contenteditable="true">节庆节点 · 选品要素</i></a>
+    <div class="side-foot"><a href="#top" data-t="s24" contenteditable="false">↑ 返回顶部</a></div>
+  </div>
+</aside>
+
+<main>
+
+<!-- ================= 01 日常运营问题 ================= -->
+<section id="s1">
+  <div class="sheet">
+    <div class="sec-head">
+      <div class="sec-no" data-t="s25" contenteditable="true">01</div>
+      <div>
+        <h2 data-t="s26" contenteditable="true">日常运营问题</h2>
+        <p data-t="s27" contenteditable="true"><br></p>
+      </div>
+    </div>
+
+    <div class="block-mb">
+      <div class="sub-h" data-t="s28" contenteditable="true">对接类目路径</div>
+      <div class="tbl-wrap">
+        <table class="ops">
+          <thead><tr>
+            <th style="width:42px" data-t="s29" contenteditable="true">序号</th>
+            <th data-t="s30" contenteditable="true">类目路径</th>
+            <th style="width:42px"></th>
+          </tr></thead>
+          <tbody id="catBody"></tbody>
+        </table>
+      </div>
+      <button class="add" data-add-cat="" data-t="s31" contenteditable="false">＋ 添加类目路径</button>
+    </div>
+
+    <div>
+      <div class="sub-h" data-t="s32" contenteditable="true">日常运营问题 · 问卷链接</div>
+      <div class="tbl-wrap">
+        <table class="ops">
+          <thead><tr>
+            <th style="width:42%" data-t="s33" contenteditable="true">日常运营问题</th>
+            <th data-t="s34" contenteditable="true">问卷链接</th>
+            <th style="width:42px"></th>
+          </tr></thead>
+          <tbody id="opsBody"></tbody>
+        </table>
+      </div>
+      <button class="add" data-add-ops="" data-t="s35" contenteditable="false">＋ 添加问卷</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 02 招品方向 ================= -->
+<section id="s2">
+  <div class="sheet">
+    <div class="sec-head">
+      <div class="sec-no" data-t="s36" contenteditable="true">02</div>
+      <div><h2 data-t="s37" contenteditable="true">招品方向</h2></div>
+    </div>
+
+    <div class="typebar" id="typeBar"></div>
+
+    
+    <div class="block-mb" id="roTip" style="display:none;border:1px solid #E7D7B9;background:#FFFBF2;color:#8A641F;border-radius:4px;padding:9px 14px;font-size:12px">只读回填版 · 内容已由发布方固定，页面不可修改<span id="roTime" style="margin-left:10px;color:#B08A63"></span></div>
+
+    <div class="block-mb" id="modeSlot"><div class="block-mb" id="modeBarWrap" style="border:1px solid var(--line);background:var(--soft);border-radius:4px;padding:10px 14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+      <div class="radio-row" id="modeBar" style="gap:6px">
+        <label class="chk on" style="font-size:12px"><input type="radio" name="mode" value="edit" checked="">编辑模式</label>
+        <label class="chk" style="font-size:12px"><input type="radio" name="mode" value="fill">回填模式</label>
+      </div>
+      
+      
+    </div></div>
+
+    <div class="block-mb" id="linkRow" style="border: 1px dashed var(--line); background: rgb(255, 255, 255); border-radius: 4px; padding: 11px 14px; align-items: center; gap: 10px; flex-wrap: wrap;">
+      <span style="font-size:12px;color:var(--ink2);font-weight:600;letter-spacing:.04em;flex:none" data-t="s40" contenteditable="true">回填问卷链接</span>
+      <input type="text" id="surveyUrl" placeholder="https://…" style="flex:1;min-width:240px;font-size:12px;padding:8px 10px;border:1px solid var(--line);background:#fff;border-radius:3px;outline:none">
+      <span id="urlState" style="font-size:11px;color:#B08A63;flex:none"></span>
+    </div>
+
+    <div id="blocks"></div>
+  </div>
+</section>
+
+<!-- ================= 03 节庆日历 ================= -->
+<section id="s3">
+  <div class="sheet">
+    <div class="sec-head">
+      <div class="sec-no" data-t="s41" contenteditable="true">03</div>
+      <div>
+        <h2 data-t="s42" contenteditable="true">2027 节庆日历</h2>
+        <p data-t="s43" contenteditable="true">全年节庆节点、搜索增长时间与畅销选品要素。右侧「参考商品图」可直接粘贴图片链接，用于对齐选品方向。</p>
+      </div>
+    </div>
+
+    <div class="tbl-wrap">
+      <table class="cal">
+        <thead><tr>
+          <th style="width:52px" data-t="s44" contenteditable="true">月份</th>
+          <th style="width:84px" data-t="s45" contenteditable="true">日期</th>
+          <th style="width:150px" data-t="s46" contenteditable="true">节庆名称</th>
+          <th style="width:72px" data-t="s47" contenteditable="true">等级</th>
+          <th style="width:126px" data-t="s48" contenteditable="true">地区 / 国家</th>
+          <th style="width:84px" data-t="s49" contenteditable="true">搜索增长</th>
+          <th data-t="s50" contenteditable="true">节庆介绍</th>
+          <th style="width:240px" data-t="s51" contenteditable="true">畅销选品要素</th>
+          <th style="width:146px" data-t="s52" contenteditable="true">参考商品图</th>
+        </tr></thead>
+        <tbody id="calBody"></tbody>
+      </table>
+    </div>
+    <div class="note" data-t="s53" contenteditable="true">等级说明：S 级 ★★★★★ 全年核心大促，建议提前 60–90 天备货；A 级 ★★★ 区域重点节庆，提前 45–60 天；B 级 ★ 机会型节点，可灵活排产。</div>
+
+    <div class="rhythm" id="rhythm"></div>
+  </div>
+</section>
+
+</main>
+</div>
+
+<footer>
+  <span data-t="s54" contenteditable="true">招品 &amp; 日常对接问卷</span>
+  <span id="footOp" data-t="s55" contenteditable="true">对接运营：穆知非 floris.wang</span>
+</footer>
+<div class="wm" id="wm" aria-hidden="true"><span>以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　</span><span>以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　</span><span>以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　</span><span>以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　</span><span>以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　</span><span>以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　</span><span>以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　</span><span>以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　</span><span>以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　</span><span>以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　</span><span>以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　</span><span>以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　</span><span>以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　</span><span>以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　</span><span>以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　</span><span>以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　</span><span>以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　</span><span>以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　</span><span>以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　</span><span>以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　</span><span>以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　</span><span>以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　</span><span>以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　</span><span>以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　</span><span>以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　</span><span>以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　</span><span>以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　</span><span>以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　</span><span>以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　</span><span>以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　</span><span>以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　</span><span>以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　</span><span>以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　</span><span>以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　</span><span>以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　</span><span>以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　</span><span>以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　</span><span>以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定　　</span></div>
+<div class="toast" id="toast"></div>
+
+<script data-preset="1">window.__SURVEY_PRESET__ = {"paths":["艺术品、工艺品和缝纫用品 > 工艺工具和用品 > 织带","艺术品、工艺品和缝纫用品 > 缝纫、针织用品 > 缝纫镶边、装饰 > 丝带"],"ops":[{"q":"下备货单","url":"https://seller.kuajingmaihuo.com/questionnaire?surveyId=221577508946"}],"types":[{"k":"hot","name":"季节/节日","cats":[{"id":"c0","name":"情人节"},{"id":"c2","name":"春夏款"},{"id":"c1","name":"复活节"}]},{"k":"trend","name":"趋势新兴元素","cats":[{"id":"c0","name":"套装"},{"id":"c1","name":"细带"},{"id":"c2","name":"毛边"},{"id":"c3","name":"铁边"}]}],"operator":"穆知非 floris.wang","category":"织带&丝带","u_p_trend_0":"https://m.media-amazon.com/images/I/818W2O2HOsL._AC_AIweblab1392912,T4_FMavif_SF679,679_PQ70_.jpg?aicid=detailPage-mediaBlock","u_p_trend_1":"https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71Cmfg1JVhL._AC_SL1500_.jpg","u_p_trend_2":"https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81dYuJaYFHL._AC_SL1500_.jpg","u_p_long_0":"https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/91wkKxMCfYL._AC_SL1500_.jpg","u_p_trend_3":"https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/91tk-IHufyL._AC_SL1500_.jpg","u_p_trend_4":"https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61zk0KYQ1CL._AC_SL1500_.jpg","u_p_hot_0":"https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81iZYzJ9skL._AC_SL1500_.jpg","u_p_hot_1":"https://img.kwcdn.com/product/fancy/1600178b-58f5-4313-9b74-2136bd84c724.jpg?imageView2/2/w/1300/q/90/format/avif","u_p_hot_2":"https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71f39p6-1jL._AC_SL1000_.jpg","u_p_long_1":"https://img.cdnfe.com/product/fancy/4a74c8e5-16e9-4292-91ca-50a7f38ecfb9.jpg?imageMogr2/thumbnail/x500","u_p_long_2":"https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/91aWOisppbL._AC_SL1500_.jpg","u_q_trend_0":"https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81dYuJaYFHL._AC_SL1500_.jpg","u_q_trend_3":"https://m.media-amazon.com/images/I/71Fgq-iNqML._AC_UL320_.jpg","u_cal5":"https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81iZYzJ9skL._AC_SL1500_.jpg","u_cal9":"https://img.kwcdn.com/product/fancy/1600178b-58f5-4313-9b74-2136bd84c724.jpg?imageView2/2/w/1300/q/90/format/avif","u_cal4":"https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/713jQftdhiL._AC_UL320_.jpg","u_cal6":"https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71wXINM3xkL._AC_UL320_.jpg","u_cal8":"https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81zotbj8xGL._AC_UL320_.jpg","u_cal3":"https://img.kwcdn.com/product/fancy/adfaeec0-2531-458b-94e7-1646a51c673a.jpg?imageView2/2/w/1300/q/90/format/avif","rows_hot|c0":[{"name":"爱心印花罗纹带","sub":"10码4-6卷","p0":"P1","tag":"相似款","link":"https://www.amazon.com/DECYOOL-Valentine-Valentines-Grosgrain-Wrapping/dp/B0FXDPZ49K/ref=sr_1_4?dib=eyJ2IjoiMSJ9._KMDN0JUtV_OGSu4TF8H0OMjZct3JRlpTbKcHs47IrVEQ7QK8jTz1_rNE36SDC5lUA5U4By7JeWzEGaT-iE3e-2fM6cLPj1b8catiuoW7A1GVViMveee2MyAPUVubBYb-weGp8izPrBQopltfcRgd_Z4z3S4gx0ixy4zRldJ3sAowxbeRMEX-d5jEe0OrE7GILlAfudMlcsIDXYNVcDBD-eW5HNj1gQXKEDY1wmYegWiMGiAL4JKpfE32d0x_5N71Z5fwHs6qF3KXe0BrtfEFliz5f6kDjSNNYzE1POz77U.VLPd3UnNDgVmpz8-PALEN8dgJISlASq9byHaqxoGxqo&dib_tag=se&keywords=%E6%83%85%E4%BA%BA%E8%8A%82%E4%B8%9D%E5%B8%A6&qid=1797515717&sr=8-4","img":"https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81iZYzJ9skL._AC_SL1500_.jpg","img2":""},{"name":"棉质爱心","sub":"25码单卷","p0":"P1","tag":"相似款","link":"https://www.amazon.com/KINGLAKE-Valentine-Heart-Cotton-Ribbon/dp/B0FYFKC38F/ref=sr_1_14?crid=1OXBRIAR4LDD0&dib=eyJ2IjoiMSJ9.fweWUtHFCXBVYZTkN6hrNcqoy4AdMxnLi1oo1xpSUiJham7_930ihyQQDw6vEOqeCSJnCcOHMQvhRjMhDgm2-lwjtP6nggZzGQAegxGNiqi0Ag4gJ1g_jb34is_RJMVsd5x7Lu3MBHG19yQ9z4mjTLS1ocu72j4pDKKP0TuCDoqXNVCABWOukEhjByYyXOOOjLM9o4BEMj5eFZ9p8uzJLzWs1G_B43HFBe_vlDFKmtct19KRm95HHXgDW8mAAVcVkNWeDRtlaA9o9YOEFCsw98md8eSoVV6VwXyYnPs1nO4.NcW1bcAGqT6UkYvtRMR0nJ7hx7JWopIti6GGlgDQnu4&dib_tag=se&keywords=valentine+day+ribbon&qid=1797512542&s=arts-crafts&sprefix=Valentine%27s+Dayribbon%2Carts-crafts%2C633&sr=1-14","img":"https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71vhzaB4byL._AC_UL320_.jpg","img2":""},{"name":"爱心印花缎带","sub":"10码3-4卷","p0":"P1","tag":"相似款","link":"https://www.amazon.com/Valentines-Ribbons-Wrapping-Bouquet-Decoration/dp/B0G42JB6Y4/ref=sr_1_15?crid=1OXBRIAR4LDD0&dib=eyJ2IjoiMSJ9.fweWUtHFCXBVYZTkN6hrNcqoy4AdMxnLi1oo1xpSUiJham7_930ihyQQDw6vEOqeCSJnCcOHMQvhRjMhDgm2-lwjtP6nggZzGQAegxGNiqi0Ag4gJ1g_jb34is_RJMVsd5x7Lu3MBHG19yQ9z4mjTLS1ocu72j4pDKKP0TuCDoqXNVCABWOukEhjByYyXOOOjLM9o4BEMj5eFZ9p8uzJLzWs1G_B43HFBe_vlDFKmtct19KRm95HHXgDW8mAAVcVkNWeDRtlaA9o9YOEFCsw98md8eSoVV6VwXyYnPs1nO4.NcW1bcAGqT6UkYvtRMR0nJ7hx7JWopIti6GGlgDQnu4&dib_tag=se&keywords=valentine+day+ribbon&qid=1797512542&s=arts-crafts&sprefix=Valentine%27s+Dayribbon%2Carts-crafts%2C633&sr=1-15","img":"https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71CNhgHqcOL._AC_UL320_.jpg","img2":""},{"name":"细粉色缎带","sub":"1/4，50码；1/8，100码","p0":"P0","tag":"相似款","link":"https://www.amazon.com/MAYREEL-Wrapping-Bouquets-Invitation-Decoration/dp/B0GYNWK22C/ref=sr_1_1?crid=375B0GKI01QD9&dib=eyJ2IjoiMSJ9.WviMkIc2wiQDFa1EMI3V9fGMn_wnwV5a7fDRzH_XycVY1YSOgYCNRsf5Gy3RApajUA5U4By7JeWzEGaT-iE3e5PKAwoa5V5e2kduiHGxuco5PPCUGfa8ySckCbydyc98IKFsaPLmvMqY4XZUFWtxcuSSNe6DMBTCwJvf6UzfzFVQN8F_afv0cSJQkrMk71wWMWYf3o00GocsyEYFOI6_MueW5HNj1gQXKEDY1wmYegViW5tTKAYyCzvFuUwvZjSwIecl1jmxiGEIweAOLhtOjv11cEIqRN1znREuh7aOX9o.UQnSWUL4_M_zUFWd_RgRiXftvvFShAcaoCG8UaHpVrY&dib_tag=se&keywords=%E6%83%85%E4%BA%BA%E8%8A%82%E4%B8%9D%E5%B8%A6&qid=1797512894&sprefix=%E6%83%85%E4%BA%BA%E8%8A%82si%2Caps%2C647&sr=8-1","img":"https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71xLk7tz2YL._AC_UL320_.jpg","img2":""},{"name":"粉色蕾丝带","sub":"25码1卷","p0":"P2","tag":"相似款","link":"https://www.amazon.com/Pink-Lace-Ribbon-Valentines-Christmas/dp/B0H7C6JMZC/ref=sr_1_4?crid=375B0GKI01QD9&dib=eyJ2IjoiMSJ9.WviMkIc2wiQDFa1EMI3V9fGMn_wnwV5a7fDRzH_XycVY1YSOgYCNRsf5Gy3RApajUA5U4By7JeWzEGaT-iE3e5PKAwoa5V5e2kduiHGxuco5PPCUGfa8ySckCbydyc98IKFsaPLmvMqY4XZUFWtxcuSSNe6DMBTCwJvf6UzfzFVQN8F_afv0cSJQkrMk71wWMWYf3o00GocsyEYFOI6_MueW5HNj1gQXKEDY1wmYegViW5tTKAYyCzvFuUwvZjSwIecl1jmxiGEIweAOLhtOjv11cEIqRN1znREuh7aOX9o.UQnSWUL4_M_zUFWd_RgRiXftvvFShAcaoCG8UaHpVrY&dib_tag=se&keywords=%E6%83%85%E4%BA%BA%E8%8A%82%E4%B8%9D%E5%B8%A6&qid=1797512894&sprefix=%E6%83%85%E4%BA%BA%E8%8A%82si%2Caps%2C647&sr=8-4","img":"https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71lU8GF8-mL._AC_UL320_.jpg","img2":""},{"name":"粉色缎带套装","sub":"10码*3-4卷","p0":"P2","tag":"相似款","link":"https://www.amazon.com/Mauproy-Wrapping-Bouquets-Wedding-Decorations/dp/B0FPLFRYJX/ref=sr_1_5?crid=375B0GKI01QD9&dib=eyJ2IjoiMSJ9.WviMkIc2wiQDFa1EMI3V9fGMn_wnwV5a7fDRzH_XycVY1YSOgYCNRsf5Gy3RApajUA5U4By7JeWzEGaT-iE3e5PKAwoa5V5e2kduiHGxuco5PPCUGfa8ySckCbydyc98IKFsaPLmvMqY4XZUFWtxcuSSNe6DMBTCwJvf6UzfzFVQN8F_afv0cSJQkrMk71wWMWYf3o00GocsyEYFOI6_MueW5HNj1gQXKEDY1wmYegViW5tTKAYyCzvFuUwvZjSwIecl1jmxiGEIweAOLhtOjv11cEIqRN1znREuh7aOX9o.UQnSWUL4_M_zUFWd_RgRiXftvvFShAcaoCG8UaHpVrY&dib_tag=se&keywords=%E6%83%85%E4%BA%BA%E8%8A%82%E4%B8%9D%E5%B8%A6&qid=1797512894&sprefix=%E6%83%85%E4%BA%BA%E8%8A%82si%2Caps%2C647&sr=8-5","img":"https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81yV2gU3BLL._AC_UL320_.jpg","img2":""},{"name":"印花缎带+铁丝拷边","sub":"网纱和铁边组合，适合场景布置，暂无尺码推荐","p0":"P0","tag":"相似款","link":"https://www.amazon.com/Valentines-Ribbon-Ribbons-Conversation-Metallic/dp/B0HGLYBQZJ/ref=sxbs_sbv_search_btf?aref=TjUAkqbU95&content-id=amzn1.sym.1ada7246-0bd9-4e65-ac2d-86516a892d3e%3Aamzn1.sym.1ada7246-0bd9-4e65-ac2d-86516a892d3e&crid=375B0GKI01QD9&cv_ct_cx=%E6%83%85%E4%BA%BA%E8%8A%82%E4%B8%9D%E5%B8%A6&keywords=%E6%83%85%E4%BA%BA%E8%8A%82%E4%B8%9D%E5%B8%A6&pd_rd_i=B0HGLYBQZJ&pd_rd_r=8f24e222-b1fe-4699-be79-fca993b1e79f&pd_rd_w=Gu9hA&pd_rd_wg=XltDG&pf_rd_p=1ada7246-0bd9-4e65-ac2d-86516a892d3e&pf_rd_r=NJQYFSC4CX2FXPCGVQZ0&qid=1797512894&sbo=RZvfv%2F%2FHxDF%2BO5021pAnSA%3D%3D&sprefix=%E6%83%85%E4%BA%BA%E8%8A%82si%2Caps%2C647&sr=1-1-d181ba22-e02a-4f92-a38f-9046f31cc145&th=1","img":"https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81nzB-BmYIL._AC_SL1500_.jpg","img2":""},{"name":"粉色纱带","sub":"带铁丝拷边 1.5inch/2.5inch 10码","p0":"P1","tag":"相似款","link":"amazon.com/HUIHUANG-Sheer-Wired-Ribbon-Stripe/dp/B0D59FRD5G/ref=sr_1_50?crid=375B0GKI01QD9&dib=eyJ2IjoiMSJ9.747xU3FAP0EXUzSv4a5NGLMqJOCAVq6nxt3aB12sC-1sHmxSJLyyP7oTwiPaQW5Lp6I2GRFCD-nDaPJELH08yDFazBPuZzwBPByxe8shVusgUhjEX3nLOjc0Yu4U7DRR_iN0LY3DtZnitDYpg3TFIw.Zq5CoBpDL85s2kQEbRqLpMo60Gp2cjUhuc1L61q70Pg&dib_tag=se&keywords=情人节丝带&qid=1797513151&sprefix=情人节si%2Caps%2C647&sr=8-50&xpid=Ql91JMDVSosMM","img":"https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/711icWKX+sL._AC_SL1500_.jpg","img2":""},{"name":"粉色细丝绒","sub":"","p0":"P2","tag":"相似款","link":"https://www.amazon.com/woric-Pink-Velvet-Ribbon-Yards/dp/B0D5MGVBVJ/ref=sr_1_3?crid=375B0GKI01QD9&dib=eyJ2IjoiMSJ9.WviMkIc2wiQDFa1EMI3V9fGMn_wnwV5a7fDRzH_XycVU-yT4OOHX7guJ0F8rojdD-zp-eZzqVB3zRkEPNoqofEUadTCvc8LgEJ76nEd8j1Y5PPCUGfa8ySckCbydyc98RlnryHR9v5h3PSluAPuXn-n8FZhw2D5DCqP6mWK38J8fmaO9wm59vQKfb16c9YwsMWYf3o00GocsyEYFOI6_MueW5HNj1gQXKEDY1wmYegViW5tTKAYyCzvFuUwvZjSwIecl1jmxiGEIweAOLhtOjhjxHThBU8m9KL-GIUhZ9_g.MgO-0R5QlzC7zZsQgs_hHSQmUz1BJ9HDjaCy7rSTx0k&dib_tag=se&keywords=%E6%83%85%E4%BA%BA%E8%8A%82%E4%B8%9D%E5%B8%A6&qid=1797513315&sprefix=%E6%83%85%E4%BA%BA%E8%8A%82si%2Caps%2C647&sr=8-3&xpid=Ql91JMDVSosMM&th=1","img":"https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61LKng+za5L._AC_SL1500_.jpg","img2":""}],"rows_trend|c0":[{"name":"场景套装","sub":"复活节套装/情人节套装/婚礼套装","p0":"P0","tag":"相似款","link":"https://www.amazon.com/Ribbli-Ribbon-Wrapping-Wedding-Decoration/dp/B0CS59KQ52/ref=sr_1_54?crid=2NWMAO3I769D1&dib=eyJ2IjoiMSJ9.4ElD8lYbvPYnHcwboGNm4WBi8IQLVWFKJaZ8JZOGL5QW9dZvycOCNnBWWJiEKlHbA_dTplz1SUQcOsVo0rwqGx-iP_48E6ZmRDxOJ7GKoaB53LTlqq9FqVajQ5Y14SDZ7T7DP7Ilol2i1SqiGAWdtg.IGr5AQ-Y7cz6ULKWEc2AG54MnwFKl3aOtBDMMGsbSmM&dib_tag=se&keywords=%E6%83%85%E4%BA%BA%E8%8A%82%E4%B8%9D%E5%B8%A6&qid=1797414036&sprefix=%E6%83%85%E4%BA%BA%E8%8A%82%E4%B8%9D%E5%B8%A6%2Caps%2C620&sr=8-54&xpid=2wYGmplw6Xh0b&th=1","img":"https://m.media-amazon.com/images/I/818W2O2HOsL._AC_AIweblab1392912,T4_FMavif_SF679,679_PQ70_.jpg?aicid=detailPage-mediaBlock","img2":""},{"name":"混搭套装","sub":"1码，20+pcs","p0":"P0","tag":"相似款","link":"","img":"https://images-na.ssl-images-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81dYuJaYFHL._AC_UL600_SR600,400_.jpg","img2":""},{"name":"同色系套装","sub":"基础款式，25码","p0":"P2","tag":"相似款","link":"https://www.amazon.com/woric-Double-Graduation-Bouquet-Wedding/dp/B0G3X8BZVM/ref=sr_1_21?crid=375B0GKI01QD9&dib=eyJ2IjoiMSJ9.WviMkIc2wiQDFa1EMI3V9fGMn_wnwV5a7fDRzH_XycVU-yT4OOHX7guJ0F8rojdD-zp-eZzqVB3zRkEPNoqofEUadTCvc8LgEJ76nEd8j1Y5PPCUGfa8ySckCbydyc98RlnryHR9v5h3PSluAPuXn-n8FZhw2D5DCqP6mWK38J8fmaO9wm59vQKfb16c9YwsMWYf3o00GocsyEYFOI6_MueW5HNj1gQXKEDY1wmYegViW5tTKAYyCzvFuUwvZjSwIecl1jmxiGEIweAOLhtOjhjxHThBU8m9KL-GIUhZ9_g.MgO-0R5QlzC7zZsQgs_hHSQmUz1BJ9HDjaCy7rSTx0k&dib_tag=se&keywords=%E6%83%85%E4%BA%BA%E8%8A%82%E4%B8%9D%E5%B8%A6&qid=1797513315&sprefix=%E6%83%85%E4%BA%BA%E8%8A%82si%2Caps%2C647&sr=8-21&xpid=Ql91JMDVSosMM","img":"https://m.media-amazon.com/images/I/71607zIJ+9L._AC_UL320_.jpg","img2":""},{"name":"场景混搭套装","sub":"10码*4卷，不同材质混搭","p0":"P0","tag":"相似款","link":"amazon.com/LaRibbons-Christmas-Ribbons-Glitter-Wrapping/dp/B0GXZN4975/ref=zg_bs_g_12899411_d_sccl_97/136-5611336-9238905?th=1","img":"https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81v8i8sj+IL._AC_SL1500_.jpg","img2":""},{"name":"罗纹带套装","sub":"18卷，共90码，便宜，多款式组合","p0":"P0","tag":"相似款","link":"https://www.amazon.com/SANNIX-Christmas-Grosgrain-Metallic-Decoration/dp/B09CTKYPX8/ref=zg_bs_g_12899411_d_sccl_82/136-5611336-9238905?th=1","img":"https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81tX+e6B71L._AC_SL1500_.jpg","img2":""},{"name":"尾货清仓套装","sub":"1码，30/40pcs","p0":"P0","tag":"相似款","link":"https://www.amazon.com/Chenkou-Craft-Velvet-Assorted-Multicolored/dp/B09NLH19JM/ref=zg_bs_g_12899411_d_sccl_31/136-5611336-9238905?th=1","img":"https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71PPoprl6WL._AC_SL1000_.jpg","img2":""}],"rows_hot|c1":[{"name":"复活节图案罗纹带","sub":"便宜，单卷5码，10-20卷","p0":"P1","tag":"相似款","link":"amazon.com/SANNIX-Grosgrain-Ribbons-Wrapping-Decoration/dp/B0G5YKLXHD/ref=sr_1_19?crid=3AS1W9JYV8GLH&dib=eyJ2IjoiMSJ9.8YavzQ5VQaF3decqZf1D1zL9JYwajGW6E_eHYFCfUjsxvX6KuettR3TZQlrqU_ty7oBH0or6DEHnZ06rDjC7Kxz7IkWQQCeK2_CO0HEKI5JTi_evK3T28J9lt_PGHVNwZxOQLwQBezKkbKQsy_XSlgmyRjisffIx2NP2y-LGMfqybhiNSLSPrVeQwVmYmj5Jfz5n829x-fuQX_06k3vQM_3Fk8DatTWRbYBBkP0hxzV3OugxUURr490zhNe5bjDmTsd0hvH-MF4ClM8UO062dnTKK9Eq9vJxQuQix2JUuDM.9sAdL7Rll_G4S2HrT5-8yQyvthWq32vEPHUn19s74UU&dib_tag=se&keywords=Easter+ribbon&qid=1797507524&s=arts-crafts&sprefix=easter+ribbon%2Carts-crafts%2C726&sr=1-19","img":"https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81edWrcQElL._AC_UL320_.jpg","img2":""},{"name":"复活节风格套装","sub":"有特色有审美的复活节套装，单卷10码，4-6卷","p0":"P0","tag":"相似款","link":"https://www.amazon.com/LaRibbons-Ribbons-Decorative-Designs-Wrapping/dp/B0G6JKRBJH/ref=sr_1_1?crid=3N64ULYPGLKPK&dib=eyJ2IjoiMSJ9.4pTwBRAkXOlKn3ZMsp5SqHlYH0DVOPI8jZKC0ZM-kCm9Wa8Pa6cdYxuN2Z0RrPjY7oBH0or6DEHnZ06rDjC7K6XvWsTnn_fZU3N0zrLFV8tkA8NpTEtgoUuBK_WXyE3ZTtrXj2cwIeZNwN6njMFhZ7MqjCJS0YAX9VVzM2g1_FxDzmLI59ifyAY5tX_ktFchsaEBmPJ-A0ctGd1tusTjD6airX9vV1uhU5Rc22M3ndv0cKhXC0JeC8jNDifdLRYwYGEkF9TssD874u6Tan0KQUSOn2vdB84O3Sd9mVGUNsY.pzbMavN8XwDaJARIfMQ33rZ_Ge6tiQVWfdCtgYUAjdo&dib_tag=se&keywords=Easter+ribbon&qid=1797507167&s=arts-crafts&sprefix=easter+ribbo%2Carts-crafts%2C672&sr=1-1","img":"https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71PR+Ba6jgL._AC_UL320_.jpg","img2":""},{"name":"复活节印花仿麻","sub":"带铁丝可塑形，5码，4-6卷","p0":"P1","tag":"相似款","link":"https://www.amazon.com/Vincreem-Easter-Wreaths-Grosgrain-Supplies/dp/B0FXLG8XW9/ref=sr_1_8?crid=3N64ULYPGLKPK&dib=eyJ2IjoiMSJ9.4pTwBRAkXOlKn3ZMsp5SqHlYH0DVOPI8jZKC0ZM-kCm9Wa8Pa6cdYxuN2Z0RrPjY7oBH0or6DEHnZ06rDjC7K6XvWsTnn_fZU3N0zrLFV8tkA8NpTEtgoUuBK_WXyE3ZTtrXj2cwIeZNwN6njMFhZ7MqjCJS0YAX9VVzM2g1_FxDzmLI59ifyAY5tX_ktFchsaEBmPJ-A0ctGd1tusTjD6airX9vV1uhU5Rc22M3ndv0cKhXC0JeC8jNDifdLRYwYGEkF9TssD874u6Tan0KQUSOn2vdB84O3Sd9mVGUNsY.pzbMavN8XwDaJARIfMQ33rZ_Ge6tiQVWfdCtgYUAjdo&dib_tag=se&keywords=Easter%2Bribbon&qid=1797507167&s=arts-crafts&sprefix=easter%2Bribbo%2Carts-crafts%2C672&sr=1-8&th=1","img":"https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81p1KDDD9FL._AC_SL1500_.jpg","img2":""},{"name":"印花罗纹带","sub":"40码，2-6卷","p0":"P2","tag":"相似款","link":"https://www.amazon.com/Easter-Ribbons-Grosgrain-Wrapping-Holiday/dp/B0DQ6YYY27/ref=sr_1_21?crid=3AS1W9JYV8GLH&dib=eyJ2IjoiMSJ9.8YavzQ5VQaF3decqZf1D1zL9JYwajGW6E_eHYFCfUjsFQUAozcDHcynrFrDbOqOkvZAQ42vuPtQpdKI1LhBC1-XaHPHrBRZ2XR7DstROyC93QzL2hZqykFxv55Hse6wmJ7-Rm8UQyQd1sz6wL5c6xU2ydd8PGjm0otih9Gs9m8qKKj8_YHWCcNRDxwhsyRzy___i5i3smnVd0_Ypkq28tMwJP5CWwpfX0jGzrHJ8lz34k--VvlTubiUee_snPv8xZvpAeGHFWx8T9HrQgZmwTeV7EaZ9ggaolPR9yoYeqAk.og9ANLLJbQwktIlFFVshdeScbIb0BZk6pkMk4RAKVVU&dib_tag=se&keywords=Easter+ribbon&qid=1797507429&s=arts-crafts&sprefix=easter+ribbon%2Carts-crafts%2C726&sr=1-21","img":"https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71MypOcTA+L._AC_UL320_.jpg","img2":""},{"name":"印花罗纹带","sub":"20码，4-6卷","p0":"P2","tag":"相似款","link":"https://www.amazon.com/Hying-Ribbons-Wrapping-Decoration-Grosgrain/dp/B0BXDCPVBH/ref=sr_1_24?crid=3AS1W9JYV8GLH&dib=eyJ2IjoiMSJ9.8YavzQ5VQaF3decqZf1D1zL9JYwajGW6E_eHYFCfUjsxvX6KuettR3TZQlrqU_ty7oBH0or6DEHnZ06rDjC7Kxz7IkWQQCeK2_CO0HEKI5JTi_evK3T28J9lt_PGHVNwZxOQLwQBezKkbKQsy_XSlgmyRjisffIx2NP2y-LGMfqybhiNSLSPrVeQwVmYmj5Jfz5n829x-fuQX_06k3vQM_3Fk8DatTWRbYBBkP0hxzV3OugxUURr490zhNe5bjDmTsd0hvH-MF4ClM8UO062dnTKK9Eq9vJxQuQix2JUuDM.9sAdL7Rll_G4S2HrT5-8yQyvthWq32vEPHUn19s74UU&dib_tag=se&keywords=Easter+ribbon&qid=1797507524&s=arts-crafts&sprefix=easter+ribbon%2Carts-crafts%2C726&sr=1-24","img":"https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71Pmt-6IFRL._AC_UL320_.jpg","img2":""},{"name":"印花仿麻铁丝款","sub":"20码，1-4卷","p0":"P2","tag":"相似款","link":"https://www.amazon.com/peony-Easter-Wired-Edge-Ribbon/dp/B0CNR434ZZ/ref=sr_1_9?crid=3AS1W9JYV8GLH&dib=eyJ2IjoiMSJ9.8YavzQ5VQaF3decqZf1D1zL9JYwajGW6E_eHYFCfUjsxvX6KuettR3TZQlrqU_ty7oBH0or6DEHnZ06rDjC7Kxz7IkWQQCeK2_CO0HEKI5JTi_evK3T28J9lt_PGHVNwZxOQLwQBezKkbKQsy_XSlgmyRjisffIx2NP2y-LGMfqybhiNSLSPrVeQwVmYmj5Jfz5n829x-fuQX_06k3vQM_3Fk8DatTWRbYBBkP0hxzV3OugxUURr490zhNe5bjDmTsd0hvH-MF4ClM8UO062dnTKK9Eq9vJxQuQix2JUuDM.9sAdL7Rll_G4S2HrT5-8yQyvthWq32vEPHUn19s74UU&dib_tag=se&keywords=Easter+ribbon&qid=1797507524&s=arts-crafts&sprefix=easter+ribbon%2Carts-crafts%2C726&sr=1-9","img":"https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/91sEUXVq24L._AC_UL320_.jpg","img2":""}],"rows_hot|c2":[{"name":"鱼尾纱","sub":"普通/极光/珍珠饰边，3码3卷，5码2卷，10码2卷","p0":"P1","tag":"相似款","link":"https://www.amazon.com/CABODYALS-Transparent-Wrapping-Valentine-Bouquets/dp/B0DHNYWQBJ/ref=sr_1_1?crid=10X3QAR4FBM1I&dib=eyJ2IjoiMSJ9.qQic5lT1ibZc9zxyKBA4DAfr4BHdle6RMpJ-TY2y-bGxKWhNEWnrkEYGNQcYt86xhRoGYd-WOypu1JVtoZMG6YF5UR8Ya9IrQ4XBlUPkpMyMnQilMRArFpV49HA793MYFrUn3f0P9IGQpQ9dIqEs7GCDzvAPBXsaA3A6EU2Uki4HLexn8eEFuvylQ7fQAduoC2QWioAdKRSI4PNlCu3MgBzYeRq34yDGy3PI7eQ614gDakZphREVdqKDZTi1FMvrXLu6A7jH_HxvCFuWjirEwappVe7FYaz7rjYuepzMfn0.4axFkqoIO2QLUuBRggeYU14fwKeZOqv-wval0WKHBb4&dib_tag=se&keywords=Sheer%2BTransparent%2BOrganza%2BRibbon&qid=1797517451&sprefix=sheer%2Btransparent%2Borganza%2Bribbon%2B%2Caps%2C648&sr=8-1&th=1","img":"https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71f39p6-1jL._AC_SL1000_.jpg","img2":""},{"name":"缎带+欧根纱","sub":"带铁丝拷边 1.5inch/2.5inch 10码","p0":"P1","tag":"相似款","link":"https://www.amazon.com/HUIHUANG-Sheer-Wired-Ribbon-Stripe/dp/B0D59T85R4/ref=zg_bs_g_12899411_d_sccl_90/136-5611336-9238905?th=1","img":"https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81znzB6Um6L._AC_SL1500_.jpg","img2":""},{"name":"常规欧根纱","sub":"1inch 10码*3-8卷","p0":"P0","tag":"相似款","link":"amazon.com/Vitalizart-Handmade-Eco-Friendly-Christmas-Invitations/dp/B07QMV4JBD/ref=zg_bs_g_12899411_d_sccl_11/136-5611336-9238905?psc=1","img":"https://images-na.ssl-images-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/91wlCEoD5hL._AC_UL600_SR600,400_.jpg","img2":""}],"rows_trend|c1":[{"name":"细丝绒","sub":"3/8inch，25码/50码，各种颜色","p0":"P0","tag":"相似款","link":"https://www.amazon.com/QIANF-Vintage-Burgundy-Velvet-Ribbon/dp/B07FJMNGS9/ref=zg_bs_g_12899411_d_sccl_6/136-5611336-9238905?psc=1","img":"https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61VplWi-LpL._AC_SL1500_.jpg","img2":""},{"name":"细缎带","sub":"1/4inch50码；1/8inch100码","p0":"P0","tag":"相似款","link":"https://www.amazon.com/Ribbli-Continuous-Wrapping-Decoration-Arrangement/dp/B0B2J9YRMP/ref=zg_bs_g_12899411_d_sccl_25/136-5611336-9238905?psc=1","img":"https://m.media-amazon.com/images/I/71R1fVdX6gL._AC_AIweblab1392912,T4_FMavif_SF679,679_PQ70_.jpg?aicid=detailPage-mediaBlock","img2":""}],"rows_trend|c2":[{"name":"雪纺毛边","sub":"","p0":"P0","tag":"相似款","link":"https://www.amazon.com/Ribbli-Handmade-Wrapping-Invitations-Bouquets/dp/B0CX1CFM7Y/ref=zg_bs_g_12899411_d_sccl_17/136-5611336-9238905?th=1","img":"https://images-na.ssl-images-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71UJZ4n8EuL._AC_UL600_SR600,400_.jpg","img2":""},{"name":"缎带毛边","sub":"","p0":"P0","tag":"相似款","link":"https://www.amazon.com/Vitalizart-Christmas-Handmade-Wrapping-Garlands/dp/B0H6P98QFH/ref=zg_bsnr_g_12899411_d_sccl_30/136-5611336-9238905?psc=1","img":"https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81DXFjpwG5L._AC_SL1500_.jpg","img2":""},{"name":"棉质毛边","sub":"","p0":"P1","tag":"相似款","link":"https://www.amazon.com/Milimot-Christmas-Burgundy-Wrapping-Weddings/dp/B0HHWPMKYV/ref=zg_bs_g_12899411_d_sccl_40/136-5611336-9238905?th=1","img":"https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/812LCBMglJL._AC_SL1500_.jpg","img2":""},{"name":"丝绒毛边","sub":"","p0":"P2","tag":"相似款","link":"https://www.amazon.com/Ribbli-Handmade-Christmas-Wrapping-Ornament/dp/B0F7Y7WMBD/ref=zg_bs_g_12899411_d_sccl_28/136-5611336-9238905?th=1","img":"https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61HsE1dNv-L._AC_SL1500_.jpg","img2":""}],"rows_trend|c3":[{"name":"印花仿麻带铁丝拷边","sub":"5码，2-4卷","p0":"P0","tag":"相似款","link":"amazon.com/Whaline-Valentines-Wrapping-Valentine-Decorative/dp/B0CKQHD6D3/ref=zg_bs_g_12899411_d_sccl_18/136-5611336-9238905?psc=1","img":"https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/8191ia9sPzL._AC_SL1500_.jpg","img2":"https://m.media-amazon.com/images/I/81NFFofAvBL._AC_AIweblab1392912,T4_FMavif_SF679,679_PQ70_.jpg?aicid=detailPage-mediaBlock"},{"name":"褶皱带铁丝拷边","sub":"5-10码单卷","p0":"P0","tag":"相似款","link":"https://www.amazon.com/HUIHUANG-Metallic-Crinkle-Wrapping-Christmas/dp/B0C747MM1H/ref=sr_1_1?crid=2WID71KQ2FG8C&dib=eyJ2IjoiMSJ9.ynkoGBnMP8_qm6YyuEZshqviEbd1nPq7r4MjXhyeZv7ji4kND_odZ59ZFkd01V1q2Ynik7Xy5QZjhQ4qjoHCQCRwcu3oZiaYSBhwAnh7f5NOEoC8STFZwj1waOguLvzk3OwwZvYaASLTwU-wpseQxDlHpORffTxqSSS_tq0BQpwcdyai8WXfkyBMDO4wZy6-i8w4wSGyjMyqrpPH_wQQTijeVEgF14cqJEmbO4mqdWA2bM-BwoiEk3oXnyS-JkZcOKJcb-sGsz8KByOWcd9EFwvBCYvWNCiccrU0VNEHYTg.1EQkfNLk24fijnkbEeveuIEJ7OkrPJOebQYIGkUsC8Y&dib_tag=se&keywords=wired%2Bribbon&qid=1797516518&s=arts-crafts&sprefix=wired%2B%2Carts-crafts%2C617&sr=1-1&xpid=Hp-nPP6seQhru&th=1","img":"https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/91tk-IHufyL._AC_SL1500_.jpg","img2":""},{"name":"黄麻带铁丝拷边","sub":"5码/10码*3卷/4卷","p0":"P1","tag":"相似款","link":"https://www.amazon.com/Natural-Wrapping-Handmade-Decoration-Packaging/dp/B099R5MZVH/ref=sr_1_8?crid=2WID71KQ2FG8C&dib=eyJ2IjoiMSJ9.ynkoGBnMP8_qm6YyuEZshqviEbd1nPq7r4MjXhyeZv7ji4kND_odZ59ZFkd01V1q2Ynik7Xy5QZjhQ4qjoHCQCRwcu3oZiaYSBhwAnh7f5NOEoC8STFZwj1waOguLvzk3OwwZvYaASLTwU-wpseQxDlHpORffTxqSSS_tq0BQpwcdyai8WXfkyBMDO4wZy6-i8w4wSGyjMyqrpPH_wQQTijeVEgF14cqJEmbO4mqdWA2bM-BwoiEk3oXnyS-JkZcOKJcb-sGsz8KByOWcd9EFwvBCYvWNCiccrU0VNEHYTg.1EQkfNLk24fijnkbEeveuIEJ7OkrPJOebQYIGkUsC8Y&dib_tag=se&keywords=wired+ribbon&qid=1797516518&s=arts-crafts&sprefix=wired+%2Carts-crafts%2C617&sr=1-8&xpid=Hp-nPP6seQhru","img":"https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81NEIi9Q7gL._AC_UL320_.jpg","img2":""}],"txt":{"s21":"\u003cbr>","s4":"\u003cbr>","s20":"\u003cbr>","s27":"\u003cbr>"},"mode":"fill","surveyUrl":"https://seller.kuajingmaihuo.com/questionnaire?surveyId=266963849960","exportedAt":"2026-12-28T05:15:49.898Z"};</script><script>
+const CAL = [{"m": "1月", "d": "1/1", "name": "新年", "en": "New Year", "lv": 1, "region": "全球", "country": "美国、英国、德国、法国", "node": "12/10", "intro": "公历新年第一日，世界多数国家的法定假日，跨年派对与焕新消费集中爆发。", "hot": "亮片、烟花、新年标语、2027、New Year，以金银色、红色等颜色为主。"}, {"m": "2月", "d": "2/5-2/9", "name": "狂欢节", "en": "Carnival", "lv": 1, "region": "天主教、东正教", "country": "巴西、意大利、德国、法国、西班牙", "node": "1月中", "intro": "又称嘉年华。天主教和东正教教会信徒的民间活动。", "hot": "荧光色、玫红、蓝绿、羽毛、亮片，流苏、羽毛、色彩鲜艳的配饰、头饰。"}, {"m": "2月", "d": "2/9", "name": "忏悔星期二", "en": "Mardi Gras / Shrove Tuesday", "lv": 1, "region": "欧洲", "country": "法国、英国、加拿大、美国、澳大利亚", "node": "", "intro": "主要在基督教文化为主的地区庆祝，通过烹制煎饼和节庆活动，为大斋期做准备的传统日。", "hot": "紫色、绿色、金色，珠串"}, {"m": "2月", "d": "2/8", "name": "斋月", "en": "Ramadan", "lv": 3, "region": "中东", "country": "沙特、科威特、约旦、土耳其", "node": "2/8", "intro": "伊斯兰教斋月（至 3/8），日落开斋、亲友聚会频繁，家居与礼赠需求走高。", "hot": "灯笼、椰枣、骆驼、五角星、清真寺、新月、八角形"}, {"m": "2月", "d": "2/14", "name": "超级碗", "en": "Super Bowl", "lv": 3, "region": "美国", "country": "美国", "node": "1/13", "intro": "NFL 年度冠军赛（LXI），已演变为非官方全国性节日，观赛派对装备热销。", "hot": "橄榄球元素及周边"}, {"m": "2月", "d": "2/14", "name": "情人节", "en": "Valentine's Day", "lv": 5, "region": "全球", "country": "美国、加拿大、英国、德国、法国", "node": "12/30", "intro": "每年 2 月 14 日，西方圣瓦伦廷节，全年第一个礼赠高峰。", "hot": "粉色、红色、桃心、玫瑰、丘比特、小熊、唇印、情侣对饰"}, {"m": "3月", "d": "3-5月", "name": "婚礼季（春）", "en": "Wedding Season", "lv": 3, "region": "欧美", "country": "美国、加拿大、英国、德国、法国", "node": "3-5月", "intro": "一年中婚礼最集中的时期，礼服、装饰、彩妆与礼品同步放量。", "hot": "水钻/亮片、网纱、戒指、珍珠、钻石"}, {"m": "3月", "d": "3/14-4/5", "name": "疯狂三月", "en": "March Madness", "lv": 1, "region": "美国", "country": "美国", "node": "2/22", "intro": "NCAA 男篮锦标赛，全民竞猜与观赛热潮带动篮球周边。", "hot": "篮球元素、棒球帽、帽饰"}, {"m": "3月", "d": "3/17", "name": "圣帕特里克节", "en": "St. Patrick's Day", "lv": 3, "region": "欧洲", "country": "爱尔兰、英国、美国、加拿大、澳大利亚", "node": "1/15", "intro": "起源于爱尔兰的国庆节，绿色主题巡游与酒吧狂欢。", "hot": "绿色、三叶草、绿衣小矮人、爱尔兰三色旗"}, {"m": "3月", "d": "3/28", "name": "复活节", "en": "Easter", "lv": 3, "region": "全球", "country": "美国、英国、德国、法国、俄罗斯", "node": "1/27", "intro": "基督教最重要节日之一，纪念耶稣复活，春季家庭聚会与亲子活动。", "hot": "彩蛋、复活节兔子、百合花、羊羔、小鸡、十字架、复活蜡烛"}, {"m": "4月", "d": "4/9-4/18", "name": "科切拉音乐节", "en": "Coachella Festival", "lv": 3, "region": "美国", "country": "美国", "node": "3/10", "intro": "全球规模最大、知名度最高的音乐节，沙漠穿搭成为时尚风向标。", "hot": "霓虹色、金属色、亮片、闪粉、波西米亚、Y2K、摇滚风"}, {"m": "5月", "d": "5/1", "name": "肯塔基德比", "en": "Kentucky Derby", "lv": 1, "region": "美国", "country": "美国", "node": "4/17", "intro": "美国最著名的赛马赛事，观赛礼仪与派对穿搭属性极强。", "hot": "礼帽、手拿包、高跟鞋、装饰物、DIY 材料"}, {"m": "5月", "d": "5-6月", "name": "毕业季", "en": "Graduation Season", "lv": 3, "region": "欧美", "country": "美国、加拿大、英国、德国、法国", "node": "3/17", "intro": "学生完成学业的时期，典礼、拍照、派对与礼品消费高峰。", "hot": "毕业礼物类、学士帽、流苏、荣誉绶带"}, {"m": "5月", "d": "5/9", "name": "母亲节", "en": "Mother's Day", "lv": 5, "region": "全球", "country": "美国、加拿大、英国、德国、法国", "node": "4/6", "intro": "每年 5 月第二个星期日，向母亲表达感恩的重要节日。", "hot": "送礼、女性喜好、实用、时尚、高颜值"}, {"m": "6月", "d": "6月", "name": "骄傲月", "en": "Pride Month", "lv": 3, "region": "全球", "country": "美国、加拿大、英国、澳大利亚、德国", "node": "5/14", "intro": "每年 6 月，纪念和庆祝 LGBTQ+ 群体权益与文化。", "hot": "彩虹色、彩虹红心、相关标语、彩虹主题配饰"}, {"m": "6月", "d": "6-8月", "name": "欧洲音乐节", "en": "Europe Music Festival", "lv": 3, "region": "欧洲", "country": "德国、英国、法国、荷兰、比利时", "node": "5月", "intro": "欧洲夏季音乐节季，年轻人最期待的户外文化活动，风格多元。", "hot": "Y2K + 波西米亚 Boho + 户外实穿的混合风格"}, {"m": "6月", "d": "6/20", "name": "父亲节", "en": "Father's Day", "lv": 3, "region": "全球", "country": "美国、日本、德国、英国、加拿大", "node": "5/20", "intro": "6 月第三个星期日，全球有52 个国家和地区同庆。", "hot": "父亲元素、男性礼品、个性化定制、实用工具"}, {"m": "7月", "d": "7-9月", "name": "返校季", "en": "Back to School", "lv": 5, "region": "欧美", "country": "美国、加拿大、英国、德国、法国", "node": "6月初", "intro": "仅次于圣诞节的购物旺季，学年开始前的采买高峰。", "hot": "笔记本、书包、荧光笔、便签纸、文具套装、健康产品、个人生活用品"}, {"m": "7月", "d": "7/4", "name": "独立日", "en": "Independence Day", "lv": 3, "region": "美国", "country": "美国", "node": "6/11", "intro": "美国国庆日，烟花、烧烤与户外派对全民参与。", "hot": "美国国旗、彩带、气球、旗帜、桌布等红白蓝主题装饰品、纪念品"}, {"m": "8月", "d": "8-11月", "name": "婚礼季（秋）", "en": "Wedding Season", "lv": 3, "region": "欧美", "country": "美国、加拿大、英国、德国、法国", "node": "8-9月", "intro": "全年第二个婚礼小高潮，秋季色系成为主调。", "hot": "酒红、焦糖色、枫叶橙、芥末黄、深绿色、金色/铜色点缀、奶油白/象牙白"}, {"m": "9月", "d": "9/18-10/3", "name": "慕尼黑啤酒节", "en": "The Munich Oktoberfest", "lv": 3, "region": "德国", "country": "德国", "node": "8/25", "intro": "世界最大的民间节日之一，慕尼黑一年中最盛大的活动。", "hot": "啤酒元素、巴伐利亚传统鞋服、棕色、亮片、折叠包/野餐背包"}, {"m": "10月", "d": "10/31", "name": "万圣节", "en": "Halloween", "lv": 5, "region": "全球", "country": "爱尔兰、英国、美国、加拿大、墨西哥", "node": "9/10", "intro": "由祭祀亡魂、庆祝丰收演变为鬼怪、糖果与化装舞会的全民狂欢。", "hot": "南瓜、幽灵、女巫、蝙蝠、黑猫、骷髅、墓碑、吸血鬼、蜘蛛、狼人、木乃伊、哥布林"}, {"m": "11月", "d": "11/1-11/2", "name": "亡灵节", "en": "Día de los Muertos", "lv": 3, "region": "拉美", "country": "墨西哥、巴西、西班牙、菲律宾、波多黎各", "node": "10/7", "intro": "墨西哥及拉美地区纪念逝去亲人的节日，色彩浓烈、符号鲜明。", "hot": "彩绘骷髅、墓碑/蜡烛/花圈、万寿菊、彩色纸花、骨架装饰"}, {"m": "11月", "d": "11/25", "name": "美国感恩节", "en": "Thanksgiving Day", "lv": 5, "region": "美国", "country": "美国", "node": "10/14", "intro": "北美传统节日，家庭聚餐与赠礼，同时是黑五大促的起跑线。", "hot": "蔓越莓、火鸡、南瓜、南瓜派、玉米、秋叶、秋季水果/坚果"}, {"m": "12月", "d": "12/25", "name": "圣诞节", "en": "Christmas", "lv": 5, "region": "全球", "country": "美国、英国、加拿大、澳大利亚、德国", "node": "10/22", "intro": "每年 12 月 25 日，基督教传统节日，全年最大购物季。", "hot": "圣诞树、圣诞老人、驯鹿、雪橇、礼物、铃铛、圣诞袜、姜饼人、花环、胡桃夹子、星星、地精"}];
+const MONTHLY = [{"m": "1月", "theme": "焕新开年", "core": "新年（1/1）", "node": "12/10", "cate": "亮片"}, {"m": "2月", "theme": "爱与信仰", "core": "狂欢节 / 忏悔星期二（2/5-2/9）；斋月（2/8）；超级碗（2/14）；情人节（2/14）", "node": "1月中、2/8、1/13、12/30", "cate": "亮色闪亮鞋包 / 灯笼 / 橄榄球及周边"}, {"m": "3月", "theme": "春季上新", "core": "婚礼季（春）（3-5月）；疯狂三月（3/14-4/5）；圣帕特里克节（3/17）；复活节（3/28）", "node": "3-5月、2/22、1/15、1/27", "cate": "水钻/亮片婚鞋 / 篮球元素 / 绿色"}, {"m": "4月", "theme": "户外音乐", "core": "科切拉音乐节（4/9-4/18）", "node": "3/10", "cate": "霓虹色"}, {"m": "5月", "theme": "感恩季", "core": "肯塔基德比（5/1）；毕业季（5-6月）；母亲节（5/9）", "node": "4/17、3/17、4/6", "cate": "礼帽 / 毕业礼物类 / 送礼"}, {"m": "6月", "theme": "盛夏户外", "core": "骄傲月（6月）；欧洲音乐节（6-8月）；父亲节（6/20）", "node": "5/14、5月、5/20", "cate": "彩虹色 / Y2K + 波西米亚 Boho + 户外实穿的混合风格 / 父亲元素"}, {"m": "7月", "theme": "暑期峰值", "core": "返校季（7-9月）；独立日（7/4）", "node": "6月初、6/11", "cate": "笔记本 / 美国国旗"}, {"m": "8月", "theme": "开学备货", "core": "婚礼季（秋）（8-11月）", "node": "8-9月", "cate": "酒红"}, {"m": "9月", "theme": "秋日焕新", "core": "慕尼黑啤酒节（9/18-10/3）", "node": "8/25", "cate": "啤酒元素"}, {"m": "10月", "theme": "万圣主场", "core": "万圣节（10/31）", "node": "9/10", "cate": "南瓜"}, {"m": "11月", "theme": "大促起跑", "core": "亡灵节（11/1-11/2）；美国感恩节（11/25）", "node": "10/7、10/14", "cate": "彩绘骷髅 / 蔓越莓"}, {"m": "12月", "theme": "年终大促", "core": "圣诞节（12/25）", "node": "10/22", "cate": "圣诞树"}];
+const KEY = 'survey2027_v5';
+const PRESET = window.__SURVEY_PRESET__ || null;
+let LOCKED = !!PRESET;   /* 只读回填版：数据内置、模式锁定为回填 */
+let state = {};
+if (PRESET) {
+  try { state = JSON.parse(JSON.stringify(PRESET)); } catch (e) { state = {}; }
+  state.mode = 'fill';
+} else {
+  try { state = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { state = {}; }
+}
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let toastTimer;
+function toast(m){
+  const t = $('#toast'); t.textContent = m; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 1500);
+}
+function save(){
+  if (LOCKED) return;   /* 只读回填版不写入本地存储 */
+  try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+/* ---------- 可编辑文本 ---------- */
+document.querySelectorAll('[data-inp]').forEach(el => {
+  const k = el.dataset.inp;
+  if (state[k] !== undefined) el.value = state[k];
+  el.addEventListener('input', () => {
+    state[k] = el.value; save();
+    if (k === 'operator') $('#footOp').textContent = '对接运营：' + el.value.trim();
+    if (k === 'title') document.title = el.value.trim() || '招品 & 日常对接问卷';
+    if (k === 'operator') $('#footOp').textContent = '对接运营：' + el.value.trim();
+  });
+  el.addEventListener('keydown', ev => { if (ev.key === 'Enter') el.blur(); });
+});
+if (state.operator) $('#footOp').textContent = '对接运营：' + state.operator.replace(/<[^>]+>/g, '').trim();
+if (state.title) document.title = state.title.replace(/<[^>]+>/g, '').trim() || '招品 & 日常对接问卷';
+
+/* ---------- 01 对接类目路径 ---------- */
+const DEFAULT_PATHS = ['珠宝制作钥匙环','珠宝戒指坯与配件','首饰制作头针','其他（首饰制作零件）','首饰金属丝','耳堵及耳环配件','首饰扣','首饰链子','珠宝制作连接环']
+  .map(x => '艺术品、工艺品和缝纫用品 / DIY珠饰、首饰用品 / 首饰制作零件 / ' + x);
+function getPaths(){
+  if (!Array.isArray(state.paths)) state.paths = DEFAULT_PATHS.slice();
+  return state.paths;
+}
+function fitPath(el){
+  const v = el.value || '';
+  let w = 0;
+  for (let i = 0; i < v.length; i++) w += v.charCodeAt(i) > 255 ? 13.5 : 7.4;
+  el.style.width = Math.max(180, Math.ceil(w) + 30) + 'px';
+  el.title = v;
+}
+function renderPaths(){
+  const tb = $('#catBody'), rows = getPaths();
+  if (!rows.length) { tb.innerHTML = '<tr><td colspan="3" style="text-align:center;color:#B3A695;padding:18px">暂无类目路径</td></tr>'; return; }
+  tb.innerHTML = rows.map((p, i) =>
+    '<tr data-i="' + i + '">' +
+      '<td style="color:#B3A695;font-family:var(--serif);text-align:center">' + (i + 1) + '</td>' +
+      '<td><input class="cell-inp path-inp" data-path="' + i + '" placeholder="填写类目路径" value="' + esc(p) + '" title="' + esc(p) + '"></td>' +
+      '<td style="text-align:center"><button class="del" data-delpath="' + i + '" title="删除">×</button></td>' +
+    '</tr>'
+  ).join('');
+  tb.querySelectorAll('input[data-path]').forEach(el => {
+    fitPath(el);
+    el.addEventListener('input', () => { getPaths()[+el.dataset.path] = el.value.trim(); fitPath(el); save(); });
+  });
+  tb.querySelectorAll('[data-delpath]').forEach(b => b.addEventListener('click', () => {
+    getPaths().splice(+b.dataset.delpath, 1); renderPaths(); save();
+  }));
+}
+document.querySelector('[data-add-cat]').addEventListener('click', () => { getPaths().push(''); renderPaths(); save(); });
+renderPaths();
+
+/* ---------- 01 日常运营问题 / 问卷链接 ---------- */
+function getOps(){
+  if (!Array.isArray(state.ops)) state.ops = [{q:'', url:''}, {q:'', url:''}];
+  return state.ops;
+}
+function renderOps(){
+  const rows = getOps(), tb = $('#opsBody');
+  tb.innerHTML = rows.map((r, i) => {
+    const ok = /^https?:\/\//i.test(r.url || '');
+    return '<tr data-i="' + i + '">' +
+      '<td><input class="cell-inp" data-opsq="' + i + '" placeholder="如：备货问卷 / 库存周转说明" value="' + esc(r.q) + '"></td>' +
+      '<td><div class="lk"><input type="text" data-f="url" placeholder="粘贴问卷链接 https://…" value="' + esc(r.url) + '">' +
+        '<a href="' + (ok ? esc(r.url) : '#') + '" target="_blank" rel="noopener" class="' + (ok ? '' : 'off') + '" title="打开问卷">↗</a></div></td>' +
+      '<td><button class="del" data-del-ops="' + i + '" title="删除">×</button></td>' +
+    '</tr>';
+  }).join('');
+  tb.querySelectorAll('input[data-opsq]').forEach(el => {
+    el.addEventListener('input', () => { getOps()[+el.dataset.opsq].q = el.value.trim(); save(); });
+  });
+}
+document.addEventListener('input', e => {
+  const inp = e.target.closest('#opsBody input[data-f="url"]');
+  if (!inp) return;
+  getOps()[+inp.closest('tr').dataset.i].url = inp.value.trim();
+  const a = inp.parentNode.querySelector('a'), ok = /^https?:\/\//i.test(inp.value.trim());
+  a.href = ok ? inp.value.trim() : '#';
+  a.classList.toggle('off', !ok);
+  save();
+});
+$('#opsBody').addEventListener('click', e => {
+  const d = e.target.closest('[data-del-ops]');
+  if (!d) return;
+  const rows = getOps();
+  if (rows.length <= 1) rows[0] = {q:'', url:''}; else rows.splice(+d.dataset.delOps, 1);
+  renderOps(); save();
+});
+document.querySelector('[data-add-ops]').addEventListener('click', () => {
+  getOps().push({q:'', url:''}); renderOps(); save();
+});
+renderOps();
+
+/* ---------- 图片单元格 ---------- */
+function paintPic(key){
+  const box = document.querySelector('[data-pic="' + key + '"]');
+  if (!box) return;
+  const url = (state['u_' + key] || '').trim();
+  const img = box.querySelector('img'), tip = box.querySelector('.tip');
+  box.classList.remove('has', 'bad');
+  if (tip) tip.textContent = '＋ 图片链接';
+  if (!url) { img.removeAttribute('src'); return; }
+  img.onload = () => box.classList.add('has');
+  img.onerror = () => { box.classList.remove('has'); box.classList.add('bad'); if (tip) tip.textContent = '链接无效'; };
+  img.src = url;
+}
+function picHtml(key, val){
+  if (val && !state['u_' + key]) state['u_' + key] = val;
+  return '<div class="pic" data-pic="' + key + '">' +
+    '<div class="frame"><img alt="参考图"><span class="tip">＋ 图片链接</span></div>' +
+    '<input class="url" type="text" data-url="' + key + '" placeholder="图片 URL" value="' + esc(val || '') + '">' +
+  '</div>';
+}
+document.addEventListener('input', e => {
+  const inp = e.target.closest('[data-url]');
+  if (!inp) return;
+  const key = inp.dataset.url;
+  if (key[0] === 'p' || key[0] === 'q') return;   /* 商品图由二级分类分组逻辑处理 */
+  state['u_' + key] = inp.value.trim();
+  paintPic(key); save();
+});
+
+/* ---------- 02 节庆日历 ---------- */
+$('#calBody').innerHTML = CAL.map((c, i) => {
+  const lv = c.lv >= 5 ? 'S' : (c.lv >= 3 ? 'A' : 'B');
+  const key = 'cal' + i;
+  return '<tr>' +
+    '<td class="m">' + esc(c.m) + '</td>' +
+    '<td class="d">' + esc(c.d) + '</td>' +
+    '<td class="nm">' + esc(c.name) + '<span class="en">' + esc(c.en) + '</span></td>' +
+    '<td><span class="lv ' + lv + '">' + lv + ' · ' + '★'.repeat(Math.min(c.lv, 5)) + '</span></td>' +
+    '<td>' + esc(c.region) + '<span class="en">' + esc(c.country) + '</span></td>' +
+    '<td>' + (c.node ? '<span class="node">' + esc(c.node) + '</span>' : '<span style="color:#C3B7A6">—</span>') + '</td>' +
+    '<td class="intro">' + esc(c.intro) + '</td>' +
+    '<td class="hot">' + esc(c.hot) + '</td>' +
+    '<td>' + picHtml(key, state['u_' + key]) + '</td>' +
+  '</tr>';
+}).join('');
+CAL.forEach((c, i) => paintPic('cal' + i));
+
+$('#rhythm').innerHTML = MONTHLY.map(m =>
+  '<div class="mc"><div class="mh"><b>' + esc(m.m) + '</b><span>' + esc(m.theme) + '</span></div>' +
+  '<dl><dt>核心节庆</dt><dd>' + esc(m.core) + '</dd>' +
+  '<dt>备货启动</dt><dd class="go">' + esc(m.node) + '</dd>' +
+  '<dt>机会品类</dt><dd>' + esc(m.cate) + '</dd></dl></div>'
+).join('');
+
+/* ---------- 03 招品方向 ---------- */
+const DEFAULT_TYPES = [
+  {k:'hot', name:'近期热销元素', cats:['钥匙环','戒指坯','耳堵']},
+  {k:'scarce', name:'站内稀缺款', cats:['连接环','首饰扣']},
+  {k:'long', name:'长尾款', cats:['金属丝','头针']},
+  {k:'trend', name:'趋势新兴元素', cats:['混搭套装']}
+];
+function newCatId(){ return 'c' + Date.now().toString(36) + Math.floor(Math.random() * 900 + 100).toString(36); }
+function getTypes(){
+  if (!Array.isArray(state.types) || !state.types.length) {
+    state.types = DEFAULT_TYPES.map(t => ({k:t.k, name:t.name, cats:t.cats.slice()}));
+  }
+  state.types.forEach(t => {
+    if (!Array.isArray(t.cats)) t.cats = [];
+    const seen = {};
+    t.cats = t.cats.map((c, i) => {
+      const o = (typeof c === 'string') ? {id:'c' + i, name:c} : {id:(c && c.id) || ('c' + i), name:(c && c.name) || ''};
+      if (seen[o.id]) o.id = newCatId();
+      seen[o.id] = 1;
+      return o;
+    });
+  });
+  return state.types;
+}
+function blank(){ return {name:'', sub:'', p0:'P0', tag:'相似款', link:'', img:'', img2:''}; }
+function gkey(k, cid){ return k + '|' + cid; }
+function gType(gk){ return String(gk).split('|')[0]; }
+function gCid(gk){ return String(gk).split('|')[1] || ''; }
+function getRows(gk){
+  const key = 'rows_' + gk;
+  if (!Array.isArray(state[key]) || state[key].some(r => r.skc !== undefined)) state[key] = [];
+  if (!state[key].length) state[key] = [blank(), blank(), blank()];
+  state[key] = state[key].map(r => Object.assign(blank(), r));
+  return state[key];
+}
+function getCats(k){
+  const t = getTypes().find(x => x.k === k);
+  if (!t) return [];
+  return t.cats;
+}
+function countOf(gk){
+  return getRows(gk).filter(r => (r.name || r.img || '').trim()).length;
+}
+function countType(k){
+  return getCats(k).reduce((n, c) => n + countOf(gkey(k, c.id)), 0);
+}
+function migrateLegacy(){
+  getTypes().forEach(t => {
+    const old = state['rows_' + t.k];
+    if (!Array.isArray(old)) return;
+    if (old.length && t.cats.length) {
+      const gk = gkey(t.k, t.cats[0].id);
+      if (!Array.isArray(state['rows_' + gk])) state['rows_' + gk] = old;
+    }
+    delete state['rows_' + t.k];
+  });
+}
+migrateLegacy();
+save();
+
+/* ---------- 分类栏（招品类型） ---------- */
+function renderTypes(){
+  const bar = $('#typeBar');
+  bar.innerHTML = '<span class="tl">分类</span>' + getTypes().map((t, i) =>
+    '<span class="tchip' + (i === 0 ? ' on' : '') + '" data-tk="' + t.k + '">' +
+      '<input data-tname="' + t.k + '" value="' + esc(t.name) + '" placeholder="类型名称" size="' + Math.max(4, (t.name || '').length) + '">' +
+      '<span class="tcnt" data-tcnt="' + t.k + '">' + countType(t.k) + '</span>' +
+      '<button class="tx" data-tdel="' + t.k + '" title="删除该分类">×</button>' +
+    '</span>'
+  ).join('') + '<button class="tadd" data-tadd>＋ 添加分类</button>';
+
+  bar.querySelectorAll('[data-tname]').forEach(inp => {
+    inp.addEventListener('input', () => {
+      const t = getTypes().find(x => x.k === inp.dataset.tname);
+      if (t) t.name = inp.value;
+      inp.size = Math.max(4, inp.value.length);
+      const h = document.querySelector('#b-' + inp.dataset.tname + ' .blk-h h3');
+      if (h && !h.isContentEditable) h.textContent = inp.value;
+      save(); syncCards();
+    });
+    inp.addEventListener('focus', () => inp.closest('.tchip').classList.add('on'));
+  });
+  bar.querySelectorAll('[data-tdel]').forEach(b => b.addEventListener('click', ev => {
+    ev.stopPropagation();
+    const k = b.dataset.tdel;
+    if (getTypes().length <= 1) { toast('至少保留一个一级分类'); return; }
+    const used = countType(k);
+    if (used && !window.confirm('「' + k + '」下已有 ' + used + ' 款商品，删除后这些商品也会被移除，确认继续？')) return;
+    const t = getTypes().find(x => x.k === k);
+    if (t && Array.isArray(t.cats)) t.cats.forEach(c => { delete state['rows_' + gkey(k, c.id)]; });
+    state.types = getTypes().filter(t => t.k !== k);
+    delete state['rows_' + k];
+    save(); renderTypes(); renderBlocks();
+  }));
+  bar.querySelectorAll('.tchip').forEach(chip => chip.addEventListener('click', ev => {
+    if (ev.target.tagName === 'INPUT' || ev.target.tagName === 'BUTTON') return;
+    const el = document.getElementById('b-' + chip.dataset.tk);
+    if (el) el.scrollIntoView({behavior:'smooth', block:'start'});
+    bar.querySelectorAll('.tchip').forEach(c => c.classList.toggle('on', c === chip));
+  }));
+  const add = bar.querySelector('[data-tadd]');
+  if (add) add.addEventListener('click', () => {
+    const k = 't' + Date.now().toString(36);
+    getTypes().push({k, name:'新分类', cats:[{id:newCatId(), name:'二级分类1'}]});
+    save(); renderTypes(); renderBlocks();
+  });
+  renderSideSub();
+}
+function sideEditSpan(sp, onDone, onCancel){
+  sp.addEventListener('dblclick', ev => {
+    if (state.mode === 'fill') return;
+    ev.preventDefault(); ev.stopPropagation();
+    sp.setAttribute('contenteditable', 'true'); sp.focus();
+    const r = document.createRange(); r.selectNodeContents(sp);
+    const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+  });
+  sp.addEventListener('blur', () => {
+    if (sp.getAttribute('contenteditable') !== 'true') return;
+    sp.setAttribute('contenteditable', 'false');
+    onDone((sp.textContent || '').trim());
+  });
+  sp.addEventListener('keydown', ev => {
+    if (ev.key === 'Enter') { ev.preventDefault(); sp.blur(); }
+    if (ev.key === 'Escape') { sp.setAttribute('contenteditable', 'false'); onCancel && onCancel(); }
+  });
+}
+function renderSideSub(){
+  const box = document.getElementById('sideSub');
+  if (!box) return;
+  const prev1El = box.querySelector('a.ssub.on'), prev2El = box.querySelector('a.ssub2.on');
+  const prev1 = prev1El ? prev1El.dataset.sstk : null, prev2 = prev2El ? prev2El.dataset.ss2 : null;
+  box.innerHTML = getTypes().map(t => {
+    const cats = Array.isArray(t.cats) ? t.cats : [];
+    const sub = cats.length ? '<div class="ssub2s">' + cats.map(c =>
+      '<a class="ssub2" href="#cg-' + t.k + '-' + c.id + '" data-ss2="' + gkey(t.k, c.id) + '"><span>' + esc(c.name || '未命名') + '</span></a>'
+    ).join('') + '</div>' : '';
+    return '<div class="ssgrp">' +
+      '<a class="ssub" href="#b-' + t.k + '" data-sstk="' + t.k + '"><span>' + esc(t.name) + '</span></a>' + sub +
+    '</div>';
+  }).join('');
+
+  if (prev2 && box.querySelector('a.ssub2[data-ss2="' + prev2 + '"]')) setSubActive(gType(prev2), prev2);
+  else if (prev1 && box.querySelector('a.ssub[data-sstk="' + prev1 + '"]')) setSubActive(prev1, null);
+
+  /* 一级：点击高亮 */
+  box.querySelectorAll('.ssub').forEach(a => {
+    const sp = a.querySelector('span');
+    a.addEventListener('click', () => setSubActive(a.dataset.sstk, null));
+    sideEditSpan(sp, v => {
+      const t = getTypes().find(x => x.k === a.dataset.sstk);
+      if (t && v) { t.name = v; save(); renderTypes(); renderBlocks(); renderSideSub(); setSubActive(a.dataset.sstk, null); }
+    });
+  });
+
+  /* 二级：点击跳转对应二级分组并高亮 */
+  box.querySelectorAll('.ssub2').forEach(a => {
+    const sp = a.querySelector('span'), gk = a.dataset.ss2, k = gType(gk);
+    a.addEventListener('click', () => setSubActive(k, gk));
+    sideEditSpan(sp, v => {
+      const c = getCats(k).find(x => x.id === gCid(gk));
+      if (c && v) { c.name = v; save(); renderCats(k); renderCatGroups(k); renderSideSub(); setSubActive(k, gk); }
+    });
+  });
+}
+function setSubActive(k, gk){
+  document.querySelectorAll('#sideSub a.ssub').forEach(a => a.classList.toggle('on', a.dataset.sstk === k));
+  document.querySelectorAll('#sideSub a.ssub2').forEach(a => a.classList.toggle('on', gk ? a.dataset.ss2 === gk : false));
+  document.querySelectorAll('.tchip').forEach(c => c.classList.toggle('on', c.dataset.tk === k));
+}
+function setActiveType(k){
+  document.querySelectorAll('.tchip').forEach(c => c.classList.toggle('on', c.dataset.tk === k));
+}
+
+/* ---------- 板块与卡片 ---------- */
+function renderBlocks(){
+  const typesAll = getTypes();
+  $('#blocks').innerHTML = typesAll.map((t, ti) =>
+    '<div class="blk" id="b-' + t.k + '" data-blk="' + t.k + '">' +
+      '<div class="blk-h"><h3 data-t="bt_' + t.k + '">' + esc(t.name) + '</h3>' +
+        '<span class="mvbtns"><button class="mvbtn" data-tmv="up" data-tk="' + t.k + '" title="上移该一级分类"' + (ti === 0 ? ' disabled' : '') + '>▲</button>' +
+          '<button class="mvbtn" data-tmv="down" data-tk="' + t.k + '" title="下移该一级分类"' + (ti === typesAll.length - 1 ? ' disabled' : '') + '>▼</button></span>' +
+        '<span class="cnt"><span data-t="k_filled">已填</span> <b data-cnt="' + t.k + '">' + countType(t.k) + '</b> <span data-t="k_unit">款</span></span></div>' +
+      '<div class="blk-b">' +
+        '<div class="catbar"><span class="catbar-lbl" data-t="k_catbar">分类栏</span><span data-catbar="' + t.k + '"></span>' +
+          '<button class="cat-add" data-t="k_catadd" data-catadd="' + t.k + '">＋ 添加分类</button></div>' +
+        '<div class="catgroups" id="cgs-' + t.k + '"></div>' +
+      '</div>' +
+    '</div>'
+  ).join('');
+  getTypes().forEach(t => { renderCats(t.k); renderCatGroups(t.k); });
+  enableCardDrag();
+  paintTxt($('#blocks'));
+  document.querySelectorAll('#blocks .blk-h h3').forEach(h => h.addEventListener('blur', () => {
+    if (h.getAttribute('contenteditable') !== 'true') return;
+    const k = h.closest('.blk').dataset.blk, t = getTypes().find(x => x.k === k);
+    const v = h.textContent.trim();
+    if (t && v && v !== t.name) { t.name = v; save(); renderTypes(); syncCards(); }
+  }));
+}
+function mediaHtml(r){
+  return (r.img ? '<img class="m1" alt="" src="' + esc(r.img) + '" onerror="this.style.display=\'none\'">' : '<div class="mph">＋ 商品图</div>') +
+         (r.img2 ? '<img class="m2" alt="" src="' + esc(r.img2) + '" onerror="this.style.display=\'none\'">' : '');
+}
+function cardHtml(gk, r, i, total){
+  const k = gType(gk), cid = gCid(gk);
+  if (total === undefined) total = getRows(gk).length;
+  const no = 'NO.' + String(i + 1).padStart(3, '0');
+  return '<article class="pcard" draggable="true" data-blk="' + k + '" data-grp="' + gk + '" data-i="' + i + '">' +
+    '<button class="pcdel" data-del="' + i + '" title="删除该款">×</button>' +
+    '<div class="pc-top"><span class="pc-no">' + no + '</span>' +
+      '<input class="pc-tagin" data-f="tag" data-row="' + i + '" value="' + esc(r.tag) + '" placeholder="标签">' +
+      '<span class="mvbtns pcmv"><button class="mvbtn" data-cardmv="up" data-grp="' + gk + '" data-row="' + i + '" title="前移该商品"' + (i === 0 ? ' disabled' : '') + '>▲</button>' +
+        '<button class="mvbtn" data-cardmv="down" data-grp="' + gk + '" data-row="' + i + '" title="后移该商品"' + (i === total - 1 ? ' disabled' : '') + '>▼</button></span></div>' +
+    '<div class="pc-media">' + mediaHtml(r) + '</div>' +
+    '<div class="pc-body">' +
+      '<div class="pc-title"><input class="pc-name" data-f="name" data-row="' + i + '" value="' + esc(r.name) + '" placeholder="商品名称">' +
+        '<input class="p0" data-f="p0" data-row="' + i + '" value="' + esc(r.p0 || 'P0') + '" placeholder="P0" title="可编辑标签">' +
+      '</div>' +
+      '<input class="pc-sub" data-f="sub" data-row="' + i + '" value="' + esc(r.sub) + '" placeholder="副标题">' +
+      '<div class="pc-acts"><a class="b1" data-t="k_b1" data-vlink="' + i + '" target="_blank" rel="noopener">查看选品</a>' +
+        '<a class="b2" data-t="k_b2" data-qlink="' + i + '" target="_blank" rel="noopener">回填 skcid</a></div>' +
+    '</div>' +
+    '<div class="pc-edit">' +
+      '<input data-url="p_' + k + '_' + cid + '_' + i + '" placeholder="图片链接 1（主图）" value="' + esc(r.img) + '">' +
+      '<input data-url="q_' + k + '_' + cid + '_' + i + '" placeholder="图片链接 2（角标小图）" value="' + esc(r.img2) + '">' +
+      '<input data-f="link" data-row="' + i + '" placeholder="跳转链接（商品 / 店铺 / 任意网页 URL）" value="' + esc(r.link) + '">' +
+    '</div>' +
+  '</article>';
+}
+function renderRows(gk){
+  const grp = document.querySelector('[data-catgrp="' + gk + '"]');
+  if (!grp) return;
+  const box = grp.querySelector('.pgrid');
+  if (!box) return;
+  const rows = getRows(gk);
+  box.innerHTML = rows.map((r, i) => cardHtml(gk, r, i, rows.length)).join('');
+  box.querySelectorAll('input[data-f]').forEach(el => {
+    el.addEventListener('input', () => {
+      getRows(gk)[+el.dataset.row][el.dataset.f] = el.value.trim();
+      save(); updateCnt(gk);
+      if (el.dataset.f === 'name' || el.dataset.f === 'link') syncCards();
+    });
+  });
+  updateCnt(gk); paintTxt(grp);
+  enableCardDrag();
+  if (state.mode === 'fill') applyFillVisibility(true);
+}
+function refreshTypeCount(k){
+  const total = countType(k);
+  const tc = document.querySelector('[data-tcnt="' + k + '"]');
+  if (tc) tc.textContent = total;
+  const el = document.querySelector('[data-cnt="' + k + '"]');
+  if (el) el.textContent = total;
+}
+function updateCnt(gk){
+  const k = gType(gk);
+  const c2 = document.querySelector('[data-cnt2="' + gk + '"]');
+  if (c2) c2.textContent = countOf(gk);
+  refreshTypeCount(k);
+}
+function renderCats(k){
+  const box = document.querySelector('[data-catbar="' + k + '"]');
+  if (!box) return;
+  const cats = getCats(k);
+  box.innerHTML = cats.length ? cats.map(c =>
+    '<span class="cat-tag cat-jump" data-catjump="' + gkey(k, c.id) + '" title="点击跳转到该二级分类">' + esc(c.name || '未命名') + '</span>'
+  ).join('') : '<span style="font-size:11.5px;color:#B9AC9B">暂无二级分类</span>';
+  box.querySelectorAll('[data-catjump]').forEach(el => el.addEventListener('click', () => {
+    const grp = document.querySelector('[data-catgrp="' + el.dataset.catjump + '"]');
+    if (grp) grp.scrollIntoView({behavior:'smooth', block:'center'});
+  }));
+}
+function renderCatGroups(k){
+  const box = document.getElementById('cgs-' + k);
+  if (!box) return;
+  const cats = getCats(k);
+  if (!cats.length) {
+    box.innerHTML = '<div class="cat-empty">该一级分类下还没有二级分类，点击上方「＋ 添加分类」新增。</div>';
+    refreshTypeCount(k);
+    return;
+  }
+  box.innerHTML = cats.map((c, ci) => {
+    const gk = gkey(k, c.id);
+    return '<div class="catgrp" id="cg-' + k + '-' + c.id + '" data-catgrp="' + gk + '">' +
+      '<div class="catgrp-h">' +
+        '<span class="cgi">' + String(ci + 1).padStart(2, '0') + '</span>' +
+        '<input class="cat-inp cgname" data-catname="' + gk + '" value="' + esc(c.name) + '" placeholder="二级分类名" size="' + Math.max(4, (c.name || '').length) + '">' +
+        '<span class="mvbtns"><button class="mvbtn" data-cmv="up" data-catmv="' + gk + '" title="上移该二级分类"' + (ci === 0 ? ' disabled' : '') + '>▲</button>' +
+          '<button class="mvbtn" data-cmv="down" data-catmv="' + gk + '" title="下移该二级分类"' + (ci === cats.length - 1 ? ' disabled' : '') + '>▼</button></span>' +
+        '<span class="cnt"><span data-t="k_filled">已填</span> <b data-cnt2="' + gk + '">' + countOf(gk) + '</b> <span data-t="k_unit">款</span></span>' +
+        '<button class="catgrp-del" data-catdel2="' + gk + '" title="删除该二级分类">×</button>' +
+      '</div>' +
+      '<div class="pgrid" id="pg-' + k + '-' + c.id + '"></div>' +
+      '<button class="add" data-add="' + gk + '">＋ 添加商品</button>' +
+    '</div>';
+  }).join('');
+  cats.forEach(c => renderRows(gkey(k, c.id)));
+  paintTxt(box);
+  box.querySelectorAll('[data-catname]').forEach(inp => {
+    inp.addEventListener('input', () => {
+      const gk = inp.dataset.catname, k = gType(gk), cid = gCid(gk);
+      const c = getCats(k).find(x => x.id === cid);
+      if (c) c.name = inp.value.trim();
+      inp.size = Math.max(4, inp.value.length);
+      renderCats(k); save(); syncCards(); renderSideSub();
+    });
+    inp.addEventListener('keydown', ev => { if (ev.key === 'Enter') { ev.preventDefault(); inp.blur(); } });
+  });
+  box.querySelectorAll('[data-catdel2]').forEach(btn => btn.addEventListener('click', ev => {
+    ev.preventDefault(); ev.stopPropagation();
+    const gk = btn.dataset.catdel2, k = gType(gk), cid = gCid(gk);
+    const cats = getCats(k);
+    if (cats.length <= 1) { toast('至少保留一个二级分类'); return; }
+    const used = countOf(gk);
+    if (used && !window.confirm('该二级分类下已有 ' + used + ' 款商品，删除后这些商品也会被移除，确认继续？')) return;
+    const t = getTypes().find(x => x.k === k);
+    if (t) t.cats = t.cats.filter(x => x.id !== cid);
+    delete state['rows_' + gk];
+    save(); renderCats(k); renderCatGroups(k); refreshTypeCount(k); renderSideSub();
+  }));
+}
+function syncCards(){
+  const u = (state.surveyUrl || '').trim(), ok = /^https?:\/\//i.test(u);
+  document.querySelectorAll('#blocks .pcard').forEach(card => {
+    const gk = card.dataset.grp || '', k = card.dataset.blk, i = +card.dataset.i, r = getRows(gk)[i] || {};
+    const b1 = card.querySelector('.b1'), b2 = card.querySelector('.b2');
+    const lk = (r.link || '').trim();
+    const full = lk ? (/^https?:\/\//i.test(lk) ? lk : 'https://' + lk.replace(/^\/+/, '')) : '';
+    if (full) { b1.href = full; b1.classList.remove('off'); }
+    else { b1.removeAttribute('href'); b1.classList.add('off'); }
+    if (ok) {
+      const t = getTypes().find(x => x.k === k) || {name:'', cats:[]};
+      const c = (t.cats || []).find(x => x.id === gCid(gk)) || {name:''};
+      const dir = String(t.name || '').trim() + (c.name ? ' · ' + String(c.name).trim() : '');
+      b2.href = u + (u.indexOf('?') > -1 ? '&' : '?') + 'direction=' + encodeURIComponent(dir) +
+        '&item=' + encodeURIComponent((r.name || '').trim());
+      b2.classList.remove('off');
+    } else { b2.removeAttribute('href'); b2.classList.add('off'); }
+  });
+  const st = $('#urlState');
+  if (st) st.textContent = ok ? '✓ 已生效' : '未设置';
+}
+$('#blocks').addEventListener('input', e => {
+  const inp = e.target.closest('[data-url]');
+  if (!inp) return;
+  const key = inp.dataset.url, parts = key.split('_');
+  if (parts.length < 4) return;
+  const gk = gkey(parts[1], parts[2]), i = +parts[3];
+  const r = getRows(gk)[i]; if (!r) return;
+  if (key[0] === 'p') r.img = inp.value.trim(); else r.img2 = inp.value.trim();
+  const card = document.querySelector('.pcard[data-grp="' + gk + '"][data-i="' + i + '"]');
+  if (card) card.querySelector('.pc-media').innerHTML = mediaHtml(r);
+  save(); updateCnt(gk);
+});
+$('#blocks').addEventListener('click', e => {
+  const add = e.target.closest('[data-add]');
+  if (add) { const gk = add.dataset.add; getRows(gk).push(blank()); renderRows(gk); save(); return; }
+  const ca = e.target.closest('[data-catadd]');
+  if (ca) {
+    const k = ca.dataset.catadd, t = getTypes().find(x => x.k === k);
+    if (!t) return;
+    t.cats.push({id: newCatId(), name: '分类' + (t.cats.length + 1)});
+    save(); renderCats(k); renderCatGroups(k); refreshTypeCount(k); renderSideSub();
+    return;
+  }
+  const tmv = e.target.closest('[data-tmv]');
+  if (tmv) { moveType(tmv.dataset.tk, tmv.dataset.tmv === 'up' ? -1 : 1); return; }
+  const cmv = e.target.closest('[data-cmv]');
+  if (cmv) { moveCat(cmv.dataset.catmv, cmv.dataset.cmv === 'up' ? -1 : 1); return; }
+  const gmv = e.target.closest('[data-cardmv]');
+  if (gmv) { moveCard(gmv.dataset.grp, +gmv.dataset.row, gmv.dataset.cardmv === 'up' ? -1 : 1); return; }
+  const del = e.target.closest('[data-del]');
+  if (del) {
+    const card = del.closest('.pcard'), gk = card.dataset.grp, rows = getRows(gk);
+    if (rows.length <= 1) rows[0] = blank(); else rows.splice(+del.dataset.del, 1);
+    renderRows(gk); save();
+  }
+});
+
+/* ---------- 排序：一级分类 / 二级分类 / 商品 ---------- */
+function moveType(k, dir){
+  const list = getTypes(), i = list.findIndex(t => t.k === k);
+  const j = i + dir;
+  if (i < 0 || j < 0 || j >= list.length) return;
+  const tmp = list[i]; list[i] = list[j]; list[j] = tmp;
+  save(); renderTypes(); renderBlocks();
+  const blk = document.getElementById('b-' + k);
+  if (blk && blk.scrollIntoView) blk.scrollIntoView({behavior:'smooth', block:'nearest'});
+  toast('已调整一级分类顺序');
+}
+function moveCat(gk, dir){
+  const k = gType(gk), cid = gCid(gk), cats = getCats(k);
+  const i = cats.findIndex(c => c.id === cid), j = i + dir;
+  if (i < 0 || j < 0 || j >= cats.length) return;
+  const tmp = cats[i]; cats[i] = cats[j]; cats[j] = tmp;
+  save(); renderCats(k); renderCatGroups(k); renderSideSub();
+  const grp = document.querySelector('[data-catgrp="' + gk + '"]');
+  if (grp && grp.scrollIntoView) grp.scrollIntoView({behavior:'smooth', block:'nearest'});
+  toast('已调整二级分类顺序');
+}
+function moveCard(gk, i, dir){
+  const rows = getRows(gk), j = i + dir;
+  if (j < 0 || j >= rows.length) return;
+  const tmp = rows[i]; rows[i] = rows[j]; rows[j] = tmp;
+  save(); renderRows(gk);
+  const card = document.querySelector('.pcard[data-grp="' + gk + '"][data-i="' + j + '"]');
+  if (card && card.scrollIntoView) card.scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+/* 同一二级分类内允许把商品拖到其它位置（拖拽排序，可选增强） */
+function enableCardDrag(){
+  let drag = null;
+  document.querySelectorAll('#blocks .pcard').forEach(card => {
+    card.addEventListener('dragstart', ev => {
+      if (state.mode === 'fill') return;
+      if (ev.target.closest && ev.target.closest('input,textarea,a')) { ev.preventDefault(); return; }
+      drag = card; card.classList.add('dragging');
+      try { ev.dataTransfer.setData('text/plain', card.dataset.i); ev.dataTransfer.effectAllowed = 'move'; } catch (e) {}
+    });
+    card.addEventListener('dragend', () => { card.classList.remove('dragging'); drag = null; });
+    card.addEventListener('dragover', ev => { if (drag && drag.dataset.grp === card.dataset.grp) { ev.preventDefault(); } });
+    card.addEventListener('drop', ev => {
+      if (!drag || drag === card || drag.dataset.grp !== card.dataset.grp) return;
+      ev.preventDefault();
+      const gk = card.dataset.grp, rows = getRows(gk);
+      const from = +drag.dataset.i, to = +card.dataset.i;
+      if (isNaN(from) || isNaN(to)) return;
+      const moved = rows.splice(from, 1)[0];
+      rows.splice(to, 0, moved);
+      save(); renderRows(gk);
+    });
+  });
+}
+
+/* ---------- 全站文字可编辑 ---------- */
+function markStatic(){
+  let n = 0;
+  document.querySelectorAll('.hero, .side, main > section, footer').forEach(root => {
+    root.querySelectorAll('*').forEach(el => {
+      if (el.hasAttribute('data-t')) return;
+      if (el.closest('#calBody,#rhythm,#opsBody,#catBody,#blocks,.pc-edit,#typeBar,.tcnt,[data-cnt],#urlState')) return;
+      if (el.children.length) return;
+      if (/^(INPUT|TEXTAREA|SCRIPT|STYLE|IMG|BR)$/.test(el.tagName)) return;
+      const t = (el.textContent || '').trim();
+      if (!t || t.length > 160) return;
+      el.dataset.t = 's' + (n++);
+    });
+  });
+}
+function paintTxt(root){
+  (root || document).querySelectorAll('[data-t]').forEach(el => {
+    if (el.closest('#sideSub')) return;   /* 侧栏目录文字由分类数据生成，不能被历史文本覆盖 */
+    const k = el.dataset.t;
+    if (state.txt && state.txt[k] !== undefined) el.innerHTML = state.txt[k];
+  });
+}
+renderTypes(); renderBlocks();
+markStatic();
+paintTxt();
+document.addEventListener('input', e => {
+  const el = e.target.closest ? e.target.closest('[data-t]') : null;
+  if (!el || !el.isContentEditable) return;
+  if (el.closest('#sideSub')) return;   /* 侧栏目录改名走分类数据，不写入文本快照 */
+  state.txt = state.txt || {};
+  state.txt[el.dataset.t] = el.innerHTML;
+  save();
+});
+document.addEventListener('dblclick', e => {
+  const el = e.target.closest ? e.target.closest('a[data-t],button[data-t]') : null;
+  if (!el || state.mode === 'fill') return;
+  e.preventDefault(); e.stopPropagation();
+  el.setAttribute('contenteditable', 'true'); el.focus();
+  const r = document.createRange(); r.selectNodeContents(el);
+  const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+});
+document.addEventListener('blur', e => {
+  const el = e.target.closest ? e.target.closest('a[data-t],button[data-t]') : null;
+  if (el) el.setAttribute('contenteditable', 'false');
+}, true);
+
+/* ---------- 回填模式 ---------- */
+const modeBar = $('#modeBar');
+const modeWrap = $('#modeBarWrap'), modeSlot = $('#modeSlot');
+function placeMode(){ modeSlot.insertBefore(modeWrap, modeSlot.firstChild); }
+placeMode();
+function syncChk(i){ const l = i && i.closest ? i.closest('label') : null; if (l) l.classList.toggle('on', !!i.checked); }
+/* 回填模式：空的副标题、空的节庆参考图不显示 */
+function applyFillVisibility(fill){
+  document.querySelectorAll('#blocks .pc-sub').forEach(el => {
+    el.style.display = (fill && !(el.value || '').trim()) ? 'none' : '';
+  });
+  const trs = document.querySelectorAll('#calBody tr');
+  let any = false, colIdx = -1;
+  trs.forEach(tr => {
+    const pic = tr.querySelector('.pic');
+    if (!pic) return;
+    const td = pic.closest('td');
+    if (td) colIdx = Array.prototype.indexOf.call(tr.children, td);
+    const inp = pic.querySelector('input.url');
+    const has = !!(inp && (inp.value || '').trim());
+    const show = !fill || has;
+    pic.style.display = show ? '' : 'none';
+    if (td) td.style.display = show ? '' : 'none';
+    if (show) any = true;
+  });
+  const ths = document.querySelectorAll('.cal thead th');
+  if (colIdx >= 0 && ths[colIdx]) ths[colIdx].style.display = (!fill || any) ? '' : 'none';
+}
+function applyMode(){
+  const fill = state.mode === 'fill';
+  modeBar.querySelectorAll('input').forEach(i => { i.checked = (i.value === (fill ? 'fill' : 'edit')); syncChk(i); });
+  document.querySelectorAll('#blocks .pcard input, #blocks .cat-inp').forEach(el => { el.disabled = fill; });
+  document.querySelectorAll('#blocks .pc-edit').forEach(el => { el.style.display = fill ? 'none' : ''; });
+  document.querySelectorAll('#blocks .pcdel').forEach(el => { el.style.display = fill ? 'none' : ''; });
+  document.querySelectorAll('#blocks .cat-add, #blocks .cat-tag button, #blocks .catgrp-del').forEach(el => {
+    el.style.pointerEvents = fill ? 'none' : ''; el.style.opacity = fill ? .45 : '';
+  });
+  document.querySelectorAll('#blocks input.url').forEach(i => { i.disabled = fill; i.style.opacity = fill ? .55 : 1; });
+  document.querySelectorAll('#blocks .add, #blocks .del, #blocks .mvbtns').forEach(i => { i.style.display = fill ? 'none' : ''; });
+  document.querySelectorAll('#blocks .b2').forEach(a => { a.style.display = fill ? '' : ''; });
+  const lr = $('#linkRow'); if (lr) lr.style.display = fill ? 'none' : '';
+  syncCards();
+  document.querySelectorAll('[data-add-cat]').forEach(i => i.style.display = fill ? 'none' : '');
+  document.querySelectorAll('[data-t]').forEach(el => {
+    if (el.closest('#calBody,#rhythm')) return;
+    if (el.tagName === 'A' || el.tagName === 'BUTTON') { el.setAttribute('contenteditable', 'false'); el.style.opacity = fill ? .85 : ''; return; }
+    el.setAttribute('contenteditable', fill ? 'false' : 'true');
+  });
+  applyFillVisibility(fill);
+  document.querySelectorAll('#calBody .pic input.url').forEach(i => { i.disabled = fill; i.style.opacity = fill ? .55 : 1; });
+  /* 日常运营问题（01 区）：类目路径 / 问卷链接 只读，增删按钮隐藏 */
+  document.querySelectorAll('#catBody input, #opsBody input').forEach(i => { i.readOnly = fill; i.tabIndex = fill ? -1 : 0; });
+  document.querySelectorAll('#catBody .del, #opsBody .del, [data-add-cat], [data-add-ops]').forEach(b => { b.style.display = fill ? 'none' : ''; });
+}
+modeBar.addEventListener('change', e => { if (e.target.name === 'mode') { state.mode = e.target.value; save(); applyMode(); } });
+/* ---------- 问卷链接 ---------- */
+const urlInput = $('#surveyUrl');
+if (urlInput) {
+  urlInput.value = state.surveyUrl || '';
+  urlInput.addEventListener('input', () => { state.surveyUrl = urlInput.value; save(); syncCards(); });
+  urlInput.addEventListener('change', syncCards);
+}
+/* ---------- 在线数据模式：同目录 data.json ---------- */
+const DATA_FILE = 'data.json';
+let DATA_ONLINE = false;   /* 已加载 data.json 并进入只读数据模式 */
+let DATA_VERSION = '';
+let DATA_UPDATED = '';
+function rxData(p){
+  if (!p || typeof p !== 'object') return null;
+  const st = p.state || p.data;
+  if (!st || typeof st !== 'object') return null;
+  return { version: String(p.version || ''), updatedAt: p.updatedAt || p.updated || '', state: st };
+}
+function dataTimeText(iso){
+  if (!iso) return '';
+  const d = new Date(iso);
+  if (isNaN(d.getTime())) return String(iso);
+  const p = n => String(n).padStart(2, '0');
+  return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+}
+async function fetchDataJson(){
+  const r = await fetch(DATA_FILE + '?t=' + Date.now(), { cache: 'no-store' });
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  return rxData(await r.json());
+}
+function applyStateAll(){
+  document.querySelectorAll('[data-inp]').forEach(el => {
+    const k = el.dataset.inp;
+    if (state[k] !== undefined) el.value = state[k];
+  });
+  if (state.operator) $('#footOp').textContent = '对接运营：' + String(state.operator).replace(/<[^>]+>/g, '').trim();
+  if (state.title) document.title = String(state.title).replace(/<[^>]+>/g, '').trim() || '招品 & 日常对接问卷';
+  renderPaths(); renderOps();
+  document.querySelectorAll('#calBody input.url').forEach(inp => {
+    const key = inp.dataset.url;
+    inp.value = state['u_' + key] || '';
+    paintPic(key);
+  });
+  renderTypes(); renderBlocks();
+  paintTxt();
+  if (urlInput) urlInput.value = state.surveyUrl || '';
+  applyMode();
+  if (LOCKED) lockReadonly();
+}
+function applyPayload(p){
+  state = JSON.parse(JSON.stringify(p.state));
+  state.mode = 'fill';
+  LOCKED = true;
+  DATA_VERSION = p.version || p.updatedAt || '';
+  DATA_UPDATED = p.updatedAt || '';
+  DATA_ONLINE = true;
+  applyStateAll();
+  const rt = $('#roTime');
+  if (rt) rt.textContent = DATA_UPDATED ? '· 内容更新于 ' + dataTimeText(DATA_UPDATED) : '';
+}
+function publishData(){
+  const st = JSON.parse(JSON.stringify(state));
+  st.mode = 'fill';
+  const payload = { version: String(Date.now()), updatedAt: new Date().toISOString(), state: st };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+  const a = document.createElement('a');
+  a.download = 'data.json';
+  a.href = URL.createObjectURL(blob);
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 800);
+  toast('已发布 data.json，上传覆盖到页面同目录即可');
+}
+const btnPublish = $('#btnPublish');
+if (btnPublish) btnPublish.addEventListener('click', publishData);
+async function bootOnlineData(){
+  if (!/^https?:$/i.test(location.protocol)) return;   /* 本地双击打开不读取 data.json */
+  try { const p = await fetchDataJson(); if (p) applyPayload(p); } catch (e) { /* 无 data.json：保持原模式 */ }
+}
+async function checkOnlineData(){
+  if (!DATA_ONLINE) return;
+  let p = null;
+  try { p = await fetchDataJson(); } catch (e) { return; }
+  if (!p) return;
+  const v = p.version || p.updatedAt || '';
+  if (v && v !== DATA_VERSION) { applyPayload(p); toast('内容已更新'); }
+}
+setInterval(checkOnlineData, 30000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) checkOnlineData(); });
+window.addEventListener('focus', checkOnlineData);
+
+/* ---------- 导出只读回填版 ---------- */
+function buildReadonlyHtml(){
+  const st = JSON.parse(JSON.stringify(state));
+  st.mode = 'fill';
+  st.exportedAt = new Date().toISOString();
+  const root = document.documentElement.cloneNode(true);
+  ['#blocks','#catBody','#opsBody','#calBody','#rhythm','#sideSub','#typeBar','#toast'].forEach(sel => {
+    const el = root.querySelector(sel); if (el) el.innerHTML = '';
+  });
+  const us = root.querySelector('#urlState'); if (us) us.textContent = '';
+  const be = root.querySelector('#btnExport'); if (be) be.remove();
+  const bp0 = root.querySelector('#btnPublish'); if (bp0) bp0.remove();
+  const rt0 = root.querySelector('#roTime'); if (rt0) rt0.textContent = '';
+  const old = root.querySelector('script[data-preset]'); if (old) old.remove();
+  const sc = document.createElement('script');
+  sc.setAttribute('data-preset', '1');
+  sc.textContent = 'window.__SURVEY_PRESET__ = ' + JSON.stringify(st).replace(/</g, '\\u003c') + ';';
+  const main = [...root.querySelectorAll('script')].find(x => !x.hasAttribute('data-preset'));
+  if (main) main.parentNode.insertBefore(sc, main); else root.appendChild(sc);
+  return '<!DOCTYPE html>\n' + root.outerHTML;
+}
+function exportReadonly(){
+  const html = buildReadonlyHtml();
+  const blob = new Blob([html], {type: 'text/html;charset=utf-8'});
+  const a = document.createElement('a');
+  const dt = new Date(), p = n => String(n).padStart(2, '0');
+  a.download = '招品与日常对接问卷-回填版-' + dt.getFullYear() + p(dt.getMonth() + 1) + p(dt.getDate()) + '.html';
+  a.href = URL.createObjectURL(blob);
+  document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 800);
+  toast('已导出只读回填版，可直接发给卖家填写');
+}
+function lockReadonly(){
+  document.body.classList.add('ro-lock');
+  const mw = $('#modeBarWrap'); if (mw) mw.style.display = 'none';
+  const lr = $('#linkRow'); if (lr) lr.style.display = 'none';
+  const be = $('#btnExport'); if (be) be.remove();
+  const bp1 = $('#btnPublish'); if (bp1) bp1.remove();
+  const tip = $('#roTip'); if (tip) tip.style.display = '';
+  document.querySelectorAll('input,textarea,select').forEach(el => {
+    if (el.type !== 'radio' && el.type !== 'checkbox') el.readOnly = true;
+    el.disabled = true;
+  });
+  document.querySelectorAll('[contenteditable]').forEach(el => el.setAttribute('contenteditable', 'false'));
+  document.querySelectorAll('button').forEach(b => { b.disabled = true; b.style.display = 'none'; });
+  document.querySelectorAll('.cell-inp').forEach(i => { i.disabled = false; i.readOnly = true; i.tabIndex = -1; });
+  document.title = document.title.replace(/\s*·\s*只读回填版\s*$/, '') + ' · 只读回填版';
+}
+const btnExport = $('#btnExport');
+if (btnExport) btnExport.addEventListener('click', exportReadonly);
+
+applyMode();
+if (LOCKED) lockReadonly();
+bootOnlineData();
+
+/* ---------- 页面水印 ---------- */
+const WM_TEXT = '以上图片来源于商家经验分享，仅供参考。请您确保所使用的元素不侵犯任何第三方知识产权、不违反相关法律法规规定';
+function buildWatermark(){
+  const box = document.getElementById('wm');
+  if (!box) return;
+  const w = window.innerWidth || 1280, h = window.innerHeight || 800;
+  const need = Math.ceil(Math.sqrt(w * w + h * h) * 1.3);
+  const per = Math.ceil(WM_TEXT.length * 13.7) + 60;
+  const reps = Math.max(1, Math.ceil(need / per));
+  let line = '';
+  for (let i = 0; i < reps; i++) line += WM_TEXT + '　　';
+  const rows = Math.max(8, Math.ceil(need / 54) + 2);
+  let out = '';
+  for (let i = 0; i < rows; i++) out += '<span>' + line + '</span>';
+  box.innerHTML = out;
+}
+buildWatermark();
+let wmTimer;
+window.addEventListener('resize', () => { clearTimeout(wmTimer); wmTimer = setTimeout(buildWatermark, 200); });
+
+/* ---------- 目录高亮（按滚动位置） ---------- */
+const navLinks = [...document.querySelectorAll('.side a[href^="#s"]')];
+const secEls = navLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+function setActive(id){
+  navLinks.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + id));
+}
+function updateActive(){
+  const isMobile = window.innerWidth <= 900;
+  const offset = (isMobile ? 70 : 120);
+  const y = window.scrollY + offset;
+  let cur = secEls[0];
+  secEls.forEach(el => { if (el.offsetTop <= y) cur = el; });
+  if ((window.innerHeight + window.scrollY) >= document.body.scrollHeight - 30) cur = secEls[secEls.length - 1];
+  if (cur) setActive(cur.id);
+  updateSubs();
+}
+function updateSubs(){
+  const blocks = [...document.querySelectorAll('#blocks .blk[data-blk]')];
+  if (!blocks.length) return;
+  const top = (window.innerWidth <= 900 ? 70 : 120);
+  const y = window.scrollY + top + 40;
+  let cur = null;
+  blocks.forEach(b => { if (b.offsetTop <= y) cur = b; });
+  const s2 = document.getElementById('s2');
+  if (!cur || !s2 || s2.getBoundingClientRect().bottom <= 80) return;
+  let cur2 = null;
+  document.querySelectorAll('#blocks .catgrp').forEach(g => { if (g.offsetTop <= y) cur2 = g; });
+  const sameBlk = cur2 && cur2.closest('.blk') === cur;
+  setSubActive(cur.dataset.blk, sameBlk ? cur2.dataset.catgrp : null);
+}
+window.addEventListener('scroll', updateActive, {passive:true});
+window.addEventListener('resize', updateActive);
+navLinks.forEach(a => a.addEventListener('click', () => setActive(a.getAttribute('href').slice(1))));
+updateActive();
+
+/* ---------- 招品方向子导航 ---------- */
+const subs = [...document.querySelectorAll('.subnav a')];
+subs.forEach(a => a.addEventListener('click', () => subs.forEach(x => x.classList.toggle('on', x === a))));
+</script>
+
+</body></html>

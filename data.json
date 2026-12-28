@@ -1,0 +1,398 @@
+{
+  "version": "1798434939842",
+  "updatedAt": "2026-12-28T05:15:39.842Z",
+  "state": {
+    "paths": [
+      "艺术品、工艺品和缝纫用品 > 工艺工具和用品 > 织带",
+      "艺术品、工艺品和缝纫用品 > 缝纫、针织用品 > 缝纫镶边、装饰 > 丝带"
+    ],
+    "ops": [
+      {
+        "q": "下备货单",
+        "url": "https://seller.kuajingmaihuo.com/questionnaire?surveyId=221577508946"
+      }
+    ],
+    "types": [
+      {
+        "k": "hot",
+        "name": "季节/节日",
+        "cats": [
+          {
+            "id": "c0",
+            "name": "情人节"
+          },
+          {
+            "id": "c2",
+            "name": "春夏款"
+          },
+          {
+            "id": "c1",
+            "name": "复活节"
+          }
+        ]
+      },
+      {
+        "k": "trend",
+        "name": "趋势新兴元素",
+        "cats": [
+          {
+            "id": "c0",
+            "name": "套装"
+          },
+          {
+            "id": "c1",
+            "name": "细带"
+          },
+          {
+            "id": "c2",
+            "name": "毛边"
+          },
+          {
+            "id": "c3",
+            "name": "铁边"
+          }
+        ]
+      }
+    ],
+    "operator": "穆知非 floris.wang",
+    "category": "织带&丝带",
+    "u_p_trend_0": "https://m.media-amazon.com/images/I/818W2O2HOsL._AC_AIweblab1392912,T4_FMavif_SF679,679_PQ70_.jpg?aicid=detailPage-mediaBlock",
+    "u_p_trend_1": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71Cmfg1JVhL._AC_SL1500_.jpg",
+    "u_p_trend_2": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81dYuJaYFHL._AC_SL1500_.jpg",
+    "u_p_long_0": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/91wkKxMCfYL._AC_SL1500_.jpg",
+    "u_p_trend_3": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/91tk-IHufyL._AC_SL1500_.jpg",
+    "u_p_trend_4": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61zk0KYQ1CL._AC_SL1500_.jpg",
+    "u_p_hot_0": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81iZYzJ9skL._AC_SL1500_.jpg",
+    "u_p_hot_1": "https://img.kwcdn.com/product/fancy/1600178b-58f5-4313-9b74-2136bd84c724.jpg?imageView2/2/w/1300/q/90/format/avif",
+    "u_p_hot_2": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71f39p6-1jL._AC_SL1000_.jpg",
+    "u_p_long_1": "https://img.cdnfe.com/product/fancy/4a74c8e5-16e9-4292-91ca-50a7f38ecfb9.jpg?imageMogr2/thumbnail/x500",
+    "u_p_long_2": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/91aWOisppbL._AC_SL1500_.jpg",
+    "u_q_trend_0": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81dYuJaYFHL._AC_SL1500_.jpg",
+    "u_q_trend_3": "https://m.media-amazon.com/images/I/71Fgq-iNqML._AC_UL320_.jpg",
+    "u_cal5": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81iZYzJ9skL._AC_SL1500_.jpg",
+    "u_cal9": "https://img.kwcdn.com/product/fancy/1600178b-58f5-4313-9b74-2136bd84c724.jpg?imageView2/2/w/1300/q/90/format/avif",
+    "u_cal4": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/713jQftdhiL._AC_UL320_.jpg",
+    "u_cal6": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71wXINM3xkL._AC_UL320_.jpg",
+    "u_cal8": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81zotbj8xGL._AC_UL320_.jpg",
+    "u_cal3": "https://img.kwcdn.com/product/fancy/adfaeec0-2531-458b-94e7-1646a51c673a.jpg?imageView2/2/w/1300/q/90/format/avif",
+    "rows_hot|c0": [
+      {
+        "name": "爱心印花罗纹带",
+        "sub": "10码4-6卷",
+        "p0": "P1",
+        "tag": "相似款",
+        "link": "https://www.amazon.com/DECYOOL-Valentine-Valentines-Grosgrain-Wrapping/dp/B0FXDPZ49K/ref=sr_1_4?dib=eyJ2IjoiMSJ9._KMDN0JUtV_OGSu4TF8H0OMjZct3JRlpTbKcHs47IrVEQ7QK8jTz1_rNE36SDC5lUA5U4By7JeWzEGaT-iE3e-2fM6cLPj1b8catiuoW7A1GVViMveee2MyAPUVubBYb-weGp8izPrBQopltfcRgd_Z4z3S4gx0ixy4zRldJ3sAowxbeRMEX-d5jEe0OrE7GILlAfudMlcsIDXYNVcDBD-eW5HNj1gQXKEDY1wmYegWiMGiAL4JKpfE32d0x_5N71Z5fwHs6qF3KXe0BrtfEFliz5f6kDjSNNYzE1POz77U.VLPd3UnNDgVmpz8-PALEN8dgJISlASq9byHaqxoGxqo&dib_tag=se&keywords=%E6%83%85%E4%BA%BA%E8%8A%82%E4%B8%9D%E5%B8%A6&qid=1797515717&sr=8-4",
+        "img": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81iZYzJ9skL._AC_SL1500_.jpg",
+        "img2": ""
+      },
+      {
+        "name": "棉质爱心",
+        "sub": "25码单卷",
+        "p0": "P1",
+        "tag": "相似款",
+        "link": "https://www.amazon.com/KINGLAKE-Valentine-Heart-Cotton-Ribbon/dp/B0FYFKC38F/ref=sr_1_14?crid=1OXBRIAR4LDD0&dib=eyJ2IjoiMSJ9.fweWUtHFCXBVYZTkN6hrNcqoy4AdMxnLi1oo1xpSUiJham7_930ihyQQDw6vEOqeCSJnCcOHMQvhRjMhDgm2-lwjtP6nggZzGQAegxGNiqi0Ag4gJ1g_jb34is_RJMVsd5x7Lu3MBHG19yQ9z4mjTLS1ocu72j4pDKKP0TuCDoqXNVCABWOukEhjByYyXOOOjLM9o4BEMj5eFZ9p8uzJLzWs1G_B43HFBe_vlDFKmtct19KRm95HHXgDW8mAAVcVkNWeDRtlaA9o9YOEFCsw98md8eSoVV6VwXyYnPs1nO4.NcW1bcAGqT6UkYvtRMR0nJ7hx7JWopIti6GGlgDQnu4&dib_tag=se&keywords=valentine+day+ribbon&qid=1797512542&s=arts-crafts&sprefix=Valentine%27s+Dayribbon%2Carts-crafts%2C633&sr=1-14",
+        "img": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71vhzaB4byL._AC_UL320_.jpg",
+        "img2": ""
+      },
+      {
+        "name": "爱心印花缎带",
+        "sub": "10码3-4卷",
+        "p0": "P1",
+        "tag": "相似款",
+        "link": "https://www.amazon.com/Valentines-Ribbons-Wrapping-Bouquet-Decoration/dp/B0G42JB6Y4/ref=sr_1_15?crid=1OXBRIAR4LDD0&dib=eyJ2IjoiMSJ9.fweWUtHFCXBVYZTkN6hrNcqoy4AdMxnLi1oo1xpSUiJham7_930ihyQQDw6vEOqeCSJnCcOHMQvhRjMhDgm2-lwjtP6nggZzGQAegxGNiqi0Ag4gJ1g_jb34is_RJMVsd5x7Lu3MBHG19yQ9z4mjTLS1ocu72j4pDKKP0TuCDoqXNVCABWOukEhjByYyXOOOjLM9o4BEMj5eFZ9p8uzJLzWs1G_B43HFBe_vlDFKmtct19KRm95HHXgDW8mAAVcVkNWeDRtlaA9o9YOEFCsw98md8eSoVV6VwXyYnPs1nO4.NcW1bcAGqT6UkYvtRMR0nJ7hx7JWopIti6GGlgDQnu4&dib_tag=se&keywords=valentine+day+ribbon&qid=1797512542&s=arts-crafts&sprefix=Valentine%27s+Dayribbon%2Carts-crafts%2C633&sr=1-15",
+        "img": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71CNhgHqcOL._AC_UL320_.jpg",
+        "img2": ""
+      },
+      {
+        "name": "细粉色缎带",
+        "sub": "1/4，50码；1/8，100码",
+        "p0": "P0",
+        "tag": "相似款",
+        "link": "https://www.amazon.com/MAYREEL-Wrapping-Bouquets-Invitation-Decoration/dp/B0GYNWK22C/ref=sr_1_1?crid=375B0GKI01QD9&dib=eyJ2IjoiMSJ9.WviMkIc2wiQDFa1EMI3V9fGMn_wnwV5a7fDRzH_XycVY1YSOgYCNRsf5Gy3RApajUA5U4By7JeWzEGaT-iE3e5PKAwoa5V5e2kduiHGxuco5PPCUGfa8ySckCbydyc98IKFsaPLmvMqY4XZUFWtxcuSSNe6DMBTCwJvf6UzfzFVQN8F_afv0cSJQkrMk71wWMWYf3o00GocsyEYFOI6_MueW5HNj1gQXKEDY1wmYegViW5tTKAYyCzvFuUwvZjSwIecl1jmxiGEIweAOLhtOjv11cEIqRN1znREuh7aOX9o.UQnSWUL4_M_zUFWd_RgRiXftvvFShAcaoCG8UaHpVrY&dib_tag=se&keywords=%E6%83%85%E4%BA%BA%E8%8A%82%E4%B8%9D%E5%B8%A6&qid=1797512894&sprefix=%E6%83%85%E4%BA%BA%E8%8A%82si%2Caps%2C647&sr=8-1",
+        "img": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71xLk7tz2YL._AC_UL320_.jpg",
+        "img2": ""
+      },
+      {
+        "name": "粉色蕾丝带",
+        "sub": "25码1卷",
+        "p0": "P2",
+        "tag": "相似款",
+        "link": "https://www.amazon.com/Pink-Lace-Ribbon-Valentines-Christmas/dp/B0H7C6JMZC/ref=sr_1_4?crid=375B0GKI01QD9&dib=eyJ2IjoiMSJ9.WviMkIc2wiQDFa1EMI3V9fGMn_wnwV5a7fDRzH_XycVY1YSOgYCNRsf5Gy3RApajUA5U4By7JeWzEGaT-iE3e5PKAwoa5V5e2kduiHGxuco5PPCUGfa8ySckCbydyc98IKFsaPLmvMqY4XZUFWtxcuSSNe6DMBTCwJvf6UzfzFVQN8F_afv0cSJQkrMk71wWMWYf3o00GocsyEYFOI6_MueW5HNj1gQXKEDY1wmYegViW5tTKAYyCzvFuUwvZjSwIecl1jmxiGEIweAOLhtOjv11cEIqRN1znREuh7aOX9o.UQnSWUL4_M_zUFWd_RgRiXftvvFShAcaoCG8UaHpVrY&dib_tag=se&keywords=%E6%83%85%E4%BA%BA%E8%8A%82%E4%B8%9D%E5%B8%A6&qid=1797512894&sprefix=%E6%83%85%E4%BA%BA%E8%8A%82si%2Caps%2C647&sr=8-4",
+        "img": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71lU8GF8-mL._AC_UL320_.jpg",
+        "img2": ""
+      },
+      {
+        "name": "粉色缎带套装",
+        "sub": "10码*3-4卷",
+        "p0": "P2",
+        "tag": "相似款",
+        "link": "https://www.amazon.com/Mauproy-Wrapping-Bouquets-Wedding-Decorations/dp/B0FPLFRYJX/ref=sr_1_5?crid=375B0GKI01QD9&dib=eyJ2IjoiMSJ9.WviMkIc2wiQDFa1EMI3V9fGMn_wnwV5a7fDRzH_XycVY1YSOgYCNRsf5Gy3RApajUA5U4By7JeWzEGaT-iE3e5PKAwoa5V5e2kduiHGxuco5PPCUGfa8ySckCbydyc98IKFsaPLmvMqY4XZUFWtxcuSSNe6DMBTCwJvf6UzfzFVQN8F_afv0cSJQkrMk71wWMWYf3o00GocsyEYFOI6_MueW5HNj1gQXKEDY1wmYegViW5tTKAYyCzvFuUwvZjSwIecl1jmxiGEIweAOLhtOjv11cEIqRN1znREuh7aOX9o.UQnSWUL4_M_zUFWd_RgRiXftvvFShAcaoCG8UaHpVrY&dib_tag=se&keywords=%E6%83%85%E4%BA%BA%E8%8A%82%E4%B8%9D%E5%B8%A6&qid=1797512894&sprefix=%E6%83%85%E4%BA%BA%E8%8A%82si%2Caps%2C647&sr=8-5",
+        "img": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81yV2gU3BLL._AC_UL320_.jpg",
+        "img2": ""
+      },
+      {
+        "name": "印花缎带+铁丝拷边",
+        "sub": "网纱和铁边组合，适合场景布置，暂无尺码推荐",
+        "p0": "P0",
+        "tag": "相似款",
+        "link": "https://www.amazon.com/Valentines-Ribbon-Ribbons-Conversation-Metallic/dp/B0HGLYBQZJ/ref=sxbs_sbv_search_btf?aref=TjUAkqbU95&content-id=amzn1.sym.1ada7246-0bd9-4e65-ac2d-86516a892d3e%3Aamzn1.sym.1ada7246-0bd9-4e65-ac2d-86516a892d3e&crid=375B0GKI01QD9&cv_ct_cx=%E6%83%85%E4%BA%BA%E8%8A%82%E4%B8%9D%E5%B8%A6&keywords=%E6%83%85%E4%BA%BA%E8%8A%82%E4%B8%9D%E5%B8%A6&pd_rd_i=B0HGLYBQZJ&pd_rd_r=8f24e222-b1fe-4699-be79-fca993b1e79f&pd_rd_w=Gu9hA&pd_rd_wg=XltDG&pf_rd_p=1ada7246-0bd9-4e65-ac2d-86516a892d3e&pf_rd_r=NJQYFSC4CX2FXPCGVQZ0&qid=1797512894&sbo=RZvfv%2F%2FHxDF%2BO5021pAnSA%3D%3D&sprefix=%E6%83%85%E4%BA%BA%E8%8A%82si%2Caps%2C647&sr=1-1-d181ba22-e02a-4f92-a38f-9046f31cc145&th=1",
+        "img": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81nzB-BmYIL._AC_SL1500_.jpg",
+        "img2": ""
+      },
+      {
+        "name": "粉色纱带",
+        "sub": "带铁丝拷边 1.5inch/2.5inch 10码",
+        "p0": "P1",
+        "tag": "相似款",
+        "link": "amazon.com/HUIHUANG-Sheer-Wired-Ribbon-Stripe/dp/B0D59FRD5G/ref=sr_1_50?crid=375B0GKI01QD9&dib=eyJ2IjoiMSJ9.747xU3FAP0EXUzSv4a5NGLMqJOCAVq6nxt3aB12sC-1sHmxSJLyyP7oTwiPaQW5Lp6I2GRFCD-nDaPJELH08yDFazBPuZzwBPByxe8shVusgUhjEX3nLOjc0Yu4U7DRR_iN0LY3DtZnitDYpg3TFIw.Zq5CoBpDL85s2kQEbRqLpMo60Gp2cjUhuc1L61q70Pg&dib_tag=se&keywords=情人节丝带&qid=1797513151&sprefix=情人节si%2Caps%2C647&sr=8-50&xpid=Ql91JMDVSosMM",
+        "img": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/711icWKX+sL._AC_SL1500_.jpg",
+        "img2": ""
+      },
+      {
+        "name": "粉色细丝绒",
+        "sub": "",
+        "p0": "P2",
+        "tag": "相似款",
+        "link": "https://www.amazon.com/woric-Pink-Velvet-Ribbon-Yards/dp/B0D5MGVBVJ/ref=sr_1_3?crid=375B0GKI01QD9&dib=eyJ2IjoiMSJ9.WviMkIc2wiQDFa1EMI3V9fGMn_wnwV5a7fDRzH_XycVU-yT4OOHX7guJ0F8rojdD-zp-eZzqVB3zRkEPNoqofEUadTCvc8LgEJ76nEd8j1Y5PPCUGfa8ySckCbydyc98RlnryHR9v5h3PSluAPuXn-n8FZhw2D5DCqP6mWK38J8fmaO9wm59vQKfb16c9YwsMWYf3o00GocsyEYFOI6_MueW5HNj1gQXKEDY1wmYegViW5tTKAYyCzvFuUwvZjSwIecl1jmxiGEIweAOLhtOjhjxHThBU8m9KL-GIUhZ9_g.MgO-0R5QlzC7zZsQgs_hHSQmUz1BJ9HDjaCy7rSTx0k&dib_tag=se&keywords=%E6%83%85%E4%BA%BA%E8%8A%82%E4%B8%9D%E5%B8%A6&qid=1797513315&sprefix=%E6%83%85%E4%BA%BA%E8%8A%82si%2Caps%2C647&sr=8-3&xpid=Ql91JMDVSosMM&th=1",
+        "img": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61LKng+za5L._AC_SL1500_.jpg",
+        "img2": ""
+      }
+    ],
+    "rows_trend|c0": [
+      {
+        "name": "场景套装",
+        "sub": "复活节套装/情人节套装/婚礼套装",
+        "p0": "P0",
+        "tag": "相似款",
+        "link": "https://www.amazon.com/Ribbli-Ribbon-Wrapping-Wedding-Decoration/dp/B0CS59KQ52/ref=sr_1_54?crid=2NWMAO3I769D1&dib=eyJ2IjoiMSJ9.4ElD8lYbvPYnHcwboGNm4WBi8IQLVWFKJaZ8JZOGL5QW9dZvycOCNnBWWJiEKlHbA_dTplz1SUQcOsVo0rwqGx-iP_48E6ZmRDxOJ7GKoaB53LTlqq9FqVajQ5Y14SDZ7T7DP7Ilol2i1SqiGAWdtg.IGr5AQ-Y7cz6ULKWEc2AG54MnwFKl3aOtBDMMGsbSmM&dib_tag=se&keywords=%E6%83%85%E4%BA%BA%E8%8A%82%E4%B8%9D%E5%B8%A6&qid=1797414036&sprefix=%E6%83%85%E4%BA%BA%E8%8A%82%E4%B8%9D%E5%B8%A6%2Caps%2C620&sr=8-54&xpid=2wYGmplw6Xh0b&th=1",
+        "img": "https://m.media-amazon.com/images/I/818W2O2HOsL._AC_AIweblab1392912,T4_FMavif_SF679,679_PQ70_.jpg?aicid=detailPage-mediaBlock",
+        "img2": ""
+      },
+      {
+        "name": "混搭套装",
+        "sub": "1码，20+pcs",
+        "p0": "P0",
+        "tag": "相似款",
+        "link": "",
+        "img": "https://images-na.ssl-images-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81dYuJaYFHL._AC_UL600_SR600,400_.jpg",
+        "img2": ""
+      },
+      {
+        "name": "同色系套装",
+        "sub": "基础款式，25码",
+        "p0": "P2",
+        "tag": "相似款",
+        "link": "https://www.amazon.com/woric-Double-Graduation-Bouquet-Wedding/dp/B0G3X8BZVM/ref=sr_1_21?crid=375B0GKI01QD9&dib=eyJ2IjoiMSJ9.WviMkIc2wiQDFa1EMI3V9fGMn_wnwV5a7fDRzH_XycVU-yT4OOHX7guJ0F8rojdD-zp-eZzqVB3zRkEPNoqofEUadTCvc8LgEJ76nEd8j1Y5PPCUGfa8ySckCbydyc98RlnryHR9v5h3PSluAPuXn-n8FZhw2D5DCqP6mWK38J8fmaO9wm59vQKfb16c9YwsMWYf3o00GocsyEYFOI6_MueW5HNj1gQXKEDY1wmYegViW5tTKAYyCzvFuUwvZjSwIecl1jmxiGEIweAOLhtOjhjxHThBU8m9KL-GIUhZ9_g.MgO-0R5QlzC7zZsQgs_hHSQmUz1BJ9HDjaCy7rSTx0k&dib_tag=se&keywords=%E6%83%85%E4%BA%BA%E8%8A%82%E4%B8%9D%E5%B8%A6&qid=1797513315&sprefix=%E6%83%85%E4%BA%BA%E8%8A%82si%2Caps%2C647&sr=8-21&xpid=Ql91JMDVSosMM",
+        "img": "https://m.media-amazon.com/images/I/71607zIJ+9L._AC_UL320_.jpg",
+        "img2": ""
+      },
+      {
+        "name": "场景混搭套装",
+        "sub": "10码*4卷，不同材质混搭",
+        "p0": "P0",
+        "tag": "相似款",
+        "link": "amazon.com/LaRibbons-Christmas-Ribbons-Glitter-Wrapping/dp/B0GXZN4975/ref=zg_bs_g_12899411_d_sccl_97/136-5611336-9238905?th=1",
+        "img": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81v8i8sj+IL._AC_SL1500_.jpg",
+        "img2": ""
+      },
+      {
+        "name": "罗纹带套装",
+        "sub": "18卷，共90码，便宜，多款式组合",
+        "p0": "P0",
+        "tag": "相似款",
+        "link": "https://www.amazon.com/SANNIX-Christmas-Grosgrain-Metallic-Decoration/dp/B09CTKYPX8/ref=zg_bs_g_12899411_d_sccl_82/136-5611336-9238905?th=1",
+        "img": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81tX+e6B71L._AC_SL1500_.jpg",
+        "img2": ""
+      },
+      {
+        "name": "尾货清仓套装",
+        "sub": "1码，30/40pcs",
+        "p0": "P0",
+        "tag": "相似款",
+        "link": "https://www.amazon.com/Chenkou-Craft-Velvet-Assorted-Multicolored/dp/B09NLH19JM/ref=zg_bs_g_12899411_d_sccl_31/136-5611336-9238905?th=1",
+        "img": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71PPoprl6WL._AC_SL1000_.jpg",
+        "img2": ""
+      }
+    ],
+    "rows_hot|c1": [
+      {
+        "name": "复活节图案罗纹带",
+        "sub": "便宜，单卷5码，10-20卷",
+        "p0": "P1",
+        "tag": "相似款",
+        "link": "amazon.com/SANNIX-Grosgrain-Ribbons-Wrapping-Decoration/dp/B0G5YKLXHD/ref=sr_1_19?crid=3AS1W9JYV8GLH&dib=eyJ2IjoiMSJ9.8YavzQ5VQaF3decqZf1D1zL9JYwajGW6E_eHYFCfUjsxvX6KuettR3TZQlrqU_ty7oBH0or6DEHnZ06rDjC7Kxz7IkWQQCeK2_CO0HEKI5JTi_evK3T28J9lt_PGHVNwZxOQLwQBezKkbKQsy_XSlgmyRjisffIx2NP2y-LGMfqybhiNSLSPrVeQwVmYmj5Jfz5n829x-fuQX_06k3vQM_3Fk8DatTWRbYBBkP0hxzV3OugxUURr490zhNe5bjDmTsd0hvH-MF4ClM8UO062dnTKK9Eq9vJxQuQix2JUuDM.9sAdL7Rll_G4S2HrT5-8yQyvthWq32vEPHUn19s74UU&dib_tag=se&keywords=Easter+ribbon&qid=1797507524&s=arts-crafts&sprefix=easter+ribbon%2Carts-crafts%2C726&sr=1-19",
+        "img": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81edWrcQElL._AC_UL320_.jpg",
+        "img2": ""
+      },
+      {
+        "name": "复活节风格套装",
+        "sub": "有特色有审美的复活节套装，单卷10码，4-6卷",
+        "p0": "P0",
+        "tag": "相似款",
+        "link": "https://www.amazon.com/LaRibbons-Ribbons-Decorative-Designs-Wrapping/dp/B0G6JKRBJH/ref=sr_1_1?crid=3N64ULYPGLKPK&dib=eyJ2IjoiMSJ9.4pTwBRAkXOlKn3ZMsp5SqHlYH0DVOPI8jZKC0ZM-kCm9Wa8Pa6cdYxuN2Z0RrPjY7oBH0or6DEHnZ06rDjC7K6XvWsTnn_fZU3N0zrLFV8tkA8NpTEtgoUuBK_WXyE3ZTtrXj2cwIeZNwN6njMFhZ7MqjCJS0YAX9VVzM2g1_FxDzmLI59ifyAY5tX_ktFchsaEBmPJ-A0ctGd1tusTjD6airX9vV1uhU5Rc22M3ndv0cKhXC0JeC8jNDifdLRYwYGEkF9TssD874u6Tan0KQUSOn2vdB84O3Sd9mVGUNsY.pzbMavN8XwDaJARIfMQ33rZ_Ge6tiQVWfdCtgYUAjdo&dib_tag=se&keywords=Easter+ribbon&qid=1797507167&s=arts-crafts&sprefix=easter+ribbo%2Carts-crafts%2C672&sr=1-1",
+        "img": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71PR+Ba6jgL._AC_UL320_.jpg",
+        "img2": ""
+      },
+      {
+        "name": "复活节印花仿麻",
+        "sub": "带铁丝可塑形，5码，4-6卷",
+        "p0": "P1",
+        "tag": "相似款",
+        "link": "https://www.amazon.com/Vincreem-Easter-Wreaths-Grosgrain-Supplies/dp/B0FXLG8XW9/ref=sr_1_8?crid=3N64ULYPGLKPK&dib=eyJ2IjoiMSJ9.4pTwBRAkXOlKn3ZMsp5SqHlYH0DVOPI8jZKC0ZM-kCm9Wa8Pa6cdYxuN2Z0RrPjY7oBH0or6DEHnZ06rDjC7K6XvWsTnn_fZU3N0zrLFV8tkA8NpTEtgoUuBK_WXyE3ZTtrXj2cwIeZNwN6njMFhZ7MqjCJS0YAX9VVzM2g1_FxDzmLI59ifyAY5tX_ktFchsaEBmPJ-A0ctGd1tusTjD6airX9vV1uhU5Rc22M3ndv0cKhXC0JeC8jNDifdLRYwYGEkF9TssD874u6Tan0KQUSOn2vdB84O3Sd9mVGUNsY.pzbMavN8XwDaJARIfMQ33rZ_Ge6tiQVWfdCtgYUAjdo&dib_tag=se&keywords=Easter%2Bribbon&qid=1797507167&s=arts-crafts&sprefix=easter%2Bribbo%2Carts-crafts%2C672&sr=1-8&th=1",
+        "img": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81p1KDDD9FL._AC_SL1500_.jpg",
+        "img2": ""
+      },
+      {
+        "name": "印花罗纹带",
+        "sub": "40码，2-6卷",
+        "p0": "P2",
+        "tag": "相似款",
+        "link": "https://www.amazon.com/Easter-Ribbons-Grosgrain-Wrapping-Holiday/dp/B0DQ6YYY27/ref=sr_1_21?crid=3AS1W9JYV8GLH&dib=eyJ2IjoiMSJ9.8YavzQ5VQaF3decqZf1D1zL9JYwajGW6E_eHYFCfUjsFQUAozcDHcynrFrDbOqOkvZAQ42vuPtQpdKI1LhBC1-XaHPHrBRZ2XR7DstROyC93QzL2hZqykFxv55Hse6wmJ7-Rm8UQyQd1sz6wL5c6xU2ydd8PGjm0otih9Gs9m8qKKj8_YHWCcNRDxwhsyRzy___i5i3smnVd0_Ypkq28tMwJP5CWwpfX0jGzrHJ8lz34k--VvlTubiUee_snPv8xZvpAeGHFWx8T9HrQgZmwTeV7EaZ9ggaolPR9yoYeqAk.og9ANLLJbQwktIlFFVshdeScbIb0BZk6pkMk4RAKVVU&dib_tag=se&keywords=Easter+ribbon&qid=1797507429&s=arts-crafts&sprefix=easter+ribbon%2Carts-crafts%2C726&sr=1-21",
+        "img": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71MypOcTA+L._AC_UL320_.jpg",
+        "img2": ""
+      },
+      {
+        "name": "印花罗纹带",
+        "sub": "20码，4-6卷",
+        "p0": "P2",
+        "tag": "相似款",
+        "link": "https://www.amazon.com/Hying-Ribbons-Wrapping-Decoration-Grosgrain/dp/B0BXDCPVBH/ref=sr_1_24?crid=3AS1W9JYV8GLH&dib=eyJ2IjoiMSJ9.8YavzQ5VQaF3decqZf1D1zL9JYwajGW6E_eHYFCfUjsxvX6KuettR3TZQlrqU_ty7oBH0or6DEHnZ06rDjC7Kxz7IkWQQCeK2_CO0HEKI5JTi_evK3T28J9lt_PGHVNwZxOQLwQBezKkbKQsy_XSlgmyRjisffIx2NP2y-LGMfqybhiNSLSPrVeQwVmYmj5Jfz5n829x-fuQX_06k3vQM_3Fk8DatTWRbYBBkP0hxzV3OugxUURr490zhNe5bjDmTsd0hvH-MF4ClM8UO062dnTKK9Eq9vJxQuQix2JUuDM.9sAdL7Rll_G4S2HrT5-8yQyvthWq32vEPHUn19s74UU&dib_tag=se&keywords=Easter+ribbon&qid=1797507524&s=arts-crafts&sprefix=easter+ribbon%2Carts-crafts%2C726&sr=1-24",
+        "img": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71Pmt-6IFRL._AC_UL320_.jpg",
+        "img2": ""
+      },
+      {
+        "name": "印花仿麻铁丝款",
+        "sub": "20码，1-4卷",
+        "p0": "P2",
+        "tag": "相似款",
+        "link": "https://www.amazon.com/peony-Easter-Wired-Edge-Ribbon/dp/B0CNR434ZZ/ref=sr_1_9?crid=3AS1W9JYV8GLH&dib=eyJ2IjoiMSJ9.8YavzQ5VQaF3decqZf1D1zL9JYwajGW6E_eHYFCfUjsxvX6KuettR3TZQlrqU_ty7oBH0or6DEHnZ06rDjC7Kxz7IkWQQCeK2_CO0HEKI5JTi_evK3T28J9lt_PGHVNwZxOQLwQBezKkbKQsy_XSlgmyRjisffIx2NP2y-LGMfqybhiNSLSPrVeQwVmYmj5Jfz5n829x-fuQX_06k3vQM_3Fk8DatTWRbYBBkP0hxzV3OugxUURr490zhNe5bjDmTsd0hvH-MF4ClM8UO062dnTKK9Eq9vJxQuQix2JUuDM.9sAdL7Rll_G4S2HrT5-8yQyvthWq32vEPHUn19s74UU&dib_tag=se&keywords=Easter+ribbon&qid=1797507524&s=arts-crafts&sprefix=easter+ribbon%2Carts-crafts%2C726&sr=1-9",
+        "img": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/91sEUXVq24L._AC_UL320_.jpg",
+        "img2": ""
+      }
+    ],
+    "rows_hot|c2": [
+      {
+        "name": "鱼尾纱",
+        "sub": "普通/极光/珍珠饰边，3码3卷，5码2卷，10码2卷",
+        "p0": "P1",
+        "tag": "相似款",
+        "link": "https://www.amazon.com/CABODYALS-Transparent-Wrapping-Valentine-Bouquets/dp/B0DHNYWQBJ/ref=sr_1_1?crid=10X3QAR4FBM1I&dib=eyJ2IjoiMSJ9.qQic5lT1ibZc9zxyKBA4DAfr4BHdle6RMpJ-TY2y-bGxKWhNEWnrkEYGNQcYt86xhRoGYd-WOypu1JVtoZMG6YF5UR8Ya9IrQ4XBlUPkpMyMnQilMRArFpV49HA793MYFrUn3f0P9IGQpQ9dIqEs7GCDzvAPBXsaA3A6EU2Uki4HLexn8eEFuvylQ7fQAduoC2QWioAdKRSI4PNlCu3MgBzYeRq34yDGy3PI7eQ614gDakZphREVdqKDZTi1FMvrXLu6A7jH_HxvCFuWjirEwappVe7FYaz7rjYuepzMfn0.4axFkqoIO2QLUuBRggeYU14fwKeZOqv-wval0WKHBb4&dib_tag=se&keywords=Sheer%2BTransparent%2BOrganza%2BRibbon&qid=1797517451&sprefix=sheer%2Btransparent%2Borganza%2Bribbon%2B%2Caps%2C648&sr=8-1&th=1",
+        "img": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71f39p6-1jL._AC_SL1000_.jpg",
+        "img2": ""
+      },
+      {
+        "name": "缎带+欧根纱",
+        "sub": "带铁丝拷边 1.5inch/2.5inch 10码",
+        "p0": "P1",
+        "tag": "相似款",
+        "link": "https://www.amazon.com/HUIHUANG-Sheer-Wired-Ribbon-Stripe/dp/B0D59T85R4/ref=zg_bs_g_12899411_d_sccl_90/136-5611336-9238905?th=1",
+        "img": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81znzB6Um6L._AC_SL1500_.jpg",
+        "img2": ""
+      },
+      {
+        "name": "常规欧根纱",
+        "sub": "1inch 10码*3-8卷",
+        "p0": "P0",
+        "tag": "相似款",
+        "link": "amazon.com/Vitalizart-Handmade-Eco-Friendly-Christmas-Invitations/dp/B07QMV4JBD/ref=zg_bs_g_12899411_d_sccl_11/136-5611336-9238905?psc=1",
+        "img": "https://images-na.ssl-images-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/91wlCEoD5hL._AC_UL600_SR600,400_.jpg",
+        "img2": ""
+      }
+    ],
+    "rows_trend|c1": [
+      {
+        "name": "细丝绒",
+        "sub": "3/8inch，25码/50码，各种颜色",
+        "p0": "P0",
+        "tag": "相似款",
+        "link": "https://www.amazon.com/QIANF-Vintage-Burgundy-Velvet-Ribbon/dp/B07FJMNGS9/ref=zg_bs_g_12899411_d_sccl_6/136-5611336-9238905?psc=1",
+        "img": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61VplWi-LpL._AC_SL1500_.jpg",
+        "img2": ""
+      },
+      {
+        "name": "细缎带",
+        "sub": "1/4inch50码；1/8inch100码",
+        "p0": "P0",
+        "tag": "相似款",
+        "link": "https://www.amazon.com/Ribbli-Continuous-Wrapping-Decoration-Arrangement/dp/B0B2J9YRMP/ref=zg_bs_g_12899411_d_sccl_25/136-5611336-9238905?psc=1",
+        "img": "https://m.media-amazon.com/images/I/71R1fVdX6gL._AC_AIweblab1392912,T4_FMavif_SF679,679_PQ70_.jpg?aicid=detailPage-mediaBlock",
+        "img2": ""
+      }
+    ],
+    "rows_trend|c2": [
+      {
+        "name": "雪纺毛边",
+        "sub": "",
+        "p0": "P0",
+        "tag": "相似款",
+        "link": "https://www.amazon.com/Ribbli-Handmade-Wrapping-Invitations-Bouquets/dp/B0CX1CFM7Y/ref=zg_bs_g_12899411_d_sccl_17/136-5611336-9238905?th=1",
+        "img": "https://images-na.ssl-images-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/71UJZ4n8EuL._AC_UL600_SR600,400_.jpg",
+        "img2": ""
+      },
+      {
+        "name": "缎带毛边",
+        "sub": "",
+        "p0": "P0",
+        "tag": "相似款",
+        "link": "https://www.amazon.com/Vitalizart-Christmas-Handmade-Wrapping-Garlands/dp/B0H6P98QFH/ref=zg_bsnr_g_12899411_d_sccl_30/136-5611336-9238905?psc=1",
+        "img": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81DXFjpwG5L._AC_SL1500_.jpg",
+        "img2": ""
+      },
+      {
+        "name": "棉质毛边",
+        "sub": "",
+        "p0": "P1",
+        "tag": "相似款",
+        "link": "https://www.amazon.com/Milimot-Christmas-Burgundy-Wrapping-Weddings/dp/B0HHWPMKYV/ref=zg_bs_g_12899411_d_sccl_40/136-5611336-9238905?th=1",
+        "img": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/812LCBMglJL._AC_SL1500_.jpg",
+        "img2": ""
+      },
+      {
+        "name": "丝绒毛边",
+        "sub": "",
+        "p0": "P2",
+        "tag": "相似款",
+        "link": "https://www.amazon.com/Ribbli-Handmade-Christmas-Wrapping-Ornament/dp/B0F7Y7WMBD/ref=zg_bs_g_12899411_d_sccl_28/136-5611336-9238905?th=1",
+        "img": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/61HsE1dNv-L._AC_SL1500_.jpg",
+        "img2": ""
+      }
+    ],
+    "rows_trend|c3": [
+      {
+        "name": "印花仿麻带铁丝拷边",
+        "sub": "5码，2-4卷",
+        "p0": "P0",
+        "tag": "相似款",
+        "link": "amazon.com/Whaline-Valentines-Wrapping-Valentine-Decorative/dp/B0CKQHD6D3/ref=zg_bs_g_12899411_d_sccl_18/136-5611336-9238905?psc=1",
+        "img": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/8191ia9sPzL._AC_SL1500_.jpg",
+        "img2": "https://m.media-amazon.com/images/I/81NFFofAvBL._AC_AIweblab1392912,T4_FMavif_SF679,679_PQ70_.jpg?aicid=detailPage-mediaBlock"
+      },
+      {
+        "name": "褶皱带铁丝拷边",
+        "sub": "5-10码单卷",
+        "p0": "P0",
+        "tag": "相似款",
+        "link": "https://www.amazon.com/HUIHUANG-Metallic-Crinkle-Wrapping-Christmas/dp/B0C747MM1H/ref=sr_1_1?crid=2WID71KQ2FG8C&dib=eyJ2IjoiMSJ9.ynkoGBnMP8_qm6YyuEZshqviEbd1nPq7r4MjXhyeZv7ji4kND_odZ59ZFkd01V1q2Ynik7Xy5QZjhQ4qjoHCQCRwcu3oZiaYSBhwAnh7f5NOEoC8STFZwj1waOguLvzk3OwwZvYaASLTwU-wpseQxDlHpORffTxqSSS_tq0BQpwcdyai8WXfkyBMDO4wZy6-i8w4wSGyjMyqrpPH_wQQTijeVEgF14cqJEmbO4mqdWA2bM-BwoiEk3oXnyS-JkZcOKJcb-sGsz8KByOWcd9EFwvBCYvWNCiccrU0VNEHYTg.1EQkfNLk24fijnkbEeveuIEJ7OkrPJOebQYIGkUsC8Y&dib_tag=se&keywords=wired%2Bribbon&qid=1797516518&s=arts-crafts&sprefix=wired%2B%2Carts-crafts%2C617&sr=1-1&xpid=Hp-nPP6seQhru&th=1",
+        "img": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/91tk-IHufyL._AC_SL1500_.jpg",
+        "img2": ""
+      },
+      {
+        "name": "黄麻带铁丝拷边",
+        "sub": "5码/10码*3卷/4卷",
+        "p0": "P1",
+        "tag": "相似款",
+        "link": "https://www.amazon.com/Natural-Wrapping-Handmade-Decoration-Packaging/dp/B099R5MZVH/ref=sr_1_8?crid=2WID71KQ2FG8C&dib=eyJ2IjoiMSJ9.ynkoGBnMP8_qm6YyuEZshqviEbd1nPq7r4MjXhyeZv7ji4kND_odZ59ZFkd01V1q2Ynik7Xy5QZjhQ4qjoHCQCRwcu3oZiaYSBhwAnh7f5NOEoC8STFZwj1waOguLvzk3OwwZvYaASLTwU-wpseQxDlHpORffTxqSSS_tq0BQpwcdyai8WXfkyBMDO4wZy6-i8w4wSGyjMyqrpPH_wQQTijeVEgF14cqJEmbO4mqdWA2bM-BwoiEk3oXnyS-JkZcOKJcb-sGsz8KByOWcd9EFwvBCYvWNCiccrU0VNEHYTg.1EQkfNLk24fijnkbEeveuIEJ7OkrPJOebQYIGkUsC8Y&dib_tag=se&keywords=wired+ribbon&qid=1797516518&s=arts-crafts&sprefix=wired+%2Carts-crafts%2C617&sr=1-8&xpid=Hp-nPP6seQhru",
+        "img": "https://m.media-amazon.com/images/W/BW_MEDIAX_AVIF_MEASUREMENT_1306696-T4/images/I/81NEIi9Q7gL._AC_UL320_.jpg",
+        "img2": ""
+      }
+    ],
+    "txt": {
+      "s21": "<br>",
+      "s4": "<br>",
+      "s20": "<br>",
+      "s27": "<br>"
+    },
+    "mode": "fill",
+    "surveyUrl": "https://seller.kuajingmaihuo.com/questionnaire?surveyId=266963849960"
+  }
+}
